@@ -171,10 +171,10 @@
                 <span class="docs-section-anchor" id="o-que-e" aria-hidden="true"></span>
                 <h3 class="docs-h3">O que é o SeeB Widget</h3>
                 <p class="docs-p">
-                    O SeeB Widget é um painel de acessibilidade <strong>client-side</strong> que você adiciona a qualquer site com uma única tag <code class="docs-inline-code">&lt;script&gt;</code>. Ele injeta um Custom Element (<code class="docs-inline-code">&lt;seeb-widget&gt;</code>) no DOM, expondo controles de acessibilidade aos usuários finais: tamanho do texto, contraste, filtros de daltonismo, leitura em voz alta, modo de foco e espaçamento.
+                    O SeeB Widget é um painel de acessibilidade <strong>client-side</strong> que você adiciona a qualquer site com uma única tag <code class="docs-inline-code">&lt;script&gt;</code>. Ele acrescenta um elemento <code class="docs-inline-code">&lt;seeb-widget&gt;</code>, com Shadow DOM próprio, e expõe controles de acessibilidade aos usuários finais: tamanho do texto, contraste, filtros de daltonismo, leitura em voz alta, linha de foco e espaçamento.
                 </p>
                 <p class="docs-p">
-                    Tudo acontece no navegador. Fonte e ícone vão dentro do próprio arquivo: depois de carregado, o widget não faz nenhuma chamada externa, não coleta dados e não depende de backend. As preferências do usuário são salvas em <code class="docs-inline-code">localStorage</code>.
+                    Tudo acontece no navegador. Fonte e ícone vão dentro do próprio arquivo: depois de carregado, o widget não faz nenhuma chamada externa, não coleta dados e não depende de backend. As preferências do usuário são salvas em <code class="docs-inline-code">localStorage</code>. A única ressalva é a leitura em voz alta: ela usa as vozes do navegador, e algumas delas são online (veja <a href="#leitor-de-voz">Leitor de Voz</a>).
                 </p>
 
                 <span class="docs-section-anchor" id="quando-usar" aria-hidden="true"></span>
@@ -197,15 +197,15 @@
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        Nuxt.js — com guard de SSR para evitar execução no servidor
+                        Nuxt.js e SvelteKit, também com SSR
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        Aplicações Angular
+                        Aplicações Angular, com ou sem SSR
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        Qualquer projeto onde você controla o <code class="docs-inline-code">index.html</code>
+                        Qualquer projeto onde você controla o HTML ou o layout raiz
                     </li>
                 </ul>
 
@@ -217,10 +217,10 @@
                         <div class="docs-callout-title">O que saber antes de instalar</div>
                         <div class="docs-callout-text">
                             <ul>
-                                <li>Com CSP (Content Security Policy) restritiva, libere <code class="docs-inline-code">https://seeb-widget.pages.dev</code> em <code class="docs-inline-code">script-src</code>. Nada mais é necessário</li>
-                                <li>Conteúdo dentro de <code class="docs-inline-code">&lt;iframe&gt;</code> ou do Shadow DOM de outros componentes recebe os filtros de cor, mas não os ajustes de texto</li>
+                                <li>Com CSP (Content Security Policy) restritiva, libere <code class="docs-inline-code">https://seeb-widget.pages.dev</code> em <code class="docs-inline-code">script-src</code>. Se a política também limita imagens, inclua <code class="docs-inline-code">data:</code> em <code class="docs-inline-code">img-src</code>: só o Cursor Grande precisa disso</li>
+                                <li>Conteúdo dentro de <code class="docs-inline-code">&lt;iframe&gt;</code> ou do Shadow DOM de outros componentes recebe os filtros de cor, mas não os outros recursos. No modo escuro e em Inverter Cores, o <code class="docs-inline-code">&lt;iframe&gt;</code> mantém as cores originais, como as imagens</li>
                                 <li>Se o projeto já tem outro widget de acessibilidade, escolha um: dois ajustes de texto ao mesmo tempo se somam</li>
-                                <li>Navegadores anteriores ao Chrome 114, Firefox 125 e Safari 17 abrem o painel, mas ele também recebe os filtros de cor</li>
+                                <li>Recomendado: Chrome, Edge e Brave 114, Opera 100, Firefox 125 e Safari 17 ou mais novos. Em versões um pouco mais antigas (a partir de Chrome 105, Firefox 110 e Safari 16.4) o painel abre, mas também recebe os filtros de cor</li>
                             </ul>
                         </div>
                     </div>
@@ -238,7 +238,7 @@
                     Instalação Básica
                 </h2>
                 <p class="docs-p">
-                    Para a maioria dos projetos, adicionar o script é suficiente. O widget se auto-inicializa quando o DOM estiver pronto.
+                    Para a maioria dos projetos, adicionar o script é suficiente. O widget se inicia sozinho quando o HTML termina de ser lido, e o botão aparece no meio da borda direita da tela.
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Código de instalação básica">
@@ -302,7 +302,7 @@
                             Guard de SSR e proteção contra carregamento duplo
                         </div>
                         <p class="docs-problem-desc">
-                            Antes de qualquer coisa, o widget verifica se <code class="docs-inline-code">window</code> e <code class="docs-inline-code">document</code> existem. Se não existirem (ambiente Node.js / SSR), o script inteiro é ignorado — zero execução no servidor. Além disso, a flag <code class="docs-inline-code">window._seebLoaded</code> garante que, mesmo que o script seja injetado duas vezes (por exemplo, via hot reload ou StrictMode do React), o widget só inicializa uma vez.
+                            Antes de qualquer coisa, o widget verifica se <code class="docs-inline-code">document</code> existe. Sem ele (Node.js / SSR), nada é montado. Além disso, a flag <code class="docs-inline-code">window._seebLoaded</code> garante que, mesmo que o script seja injetado duas vezes (por exemplo, via hot reload ou StrictMode do React), o widget só inicia uma vez. Se a extensão SeeB já montou o painel na página, ele também não monta outro.
                         </p>
                     </div>
 
@@ -312,17 +312,17 @@
                             Espera a página estar pronta
                         </div>
                         <p class="docs-problem-desc">
-                            Se o documento ainda está carregando, o widget espera o <code class="docs-inline-code">DOMContentLoaded</code>. Se já carregou, começa na hora. Por isso o carregamento tardio, como o do Next.js, funciona sem código extra.
+                            Se o documento ainda está carregando, o widget espera o <code class="docs-inline-code">DOMContentLoaded</code>. Se o HTML já foi lido, começa na hora. Por isso o carregamento tardio, como o do Next.js, funciona sem código extra. Em seguida ele lê as preferências salvas e descarta valores inválidos.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">
                             <div class="docs-problem-number" aria-label="Passo 2">2</div>
-                            Adiciona um único elemento, <code class="docs-inline-code">&lt;seeb-widget&gt;</code>
+                            Adiciona o elemento <code class="docs-inline-code">&lt;seeb-widget&gt;</code>
                         </div>
                         <p class="docs-problem-desc">
-                            Ele entra no fim do <code class="docs-inline-code">&lt;body&gt;</code>, e o botão e o painel ficam isolados no Shadow DOM dele. <strong>Nenhum elemento da página é movido, envolvido ou removido</strong>: menus fixos continuam fixos e o React, o Vue e o Angular encontram seus nós onde os deixaram. O elemento usa a camada superior do navegador (Popover API), então nada da página o cobre e os filtros não alteram as cores do painel.
+                            Ele entra no fim do <code class="docs-inline-code">&lt;body&gt;</code>, e o botão e o painel ficam isolados no Shadow DOM dele. <strong>Nenhum elemento da página é movido, envolvido ou removido</strong>: menus fixos continuam fixos e o React, o Vue e o Angular encontram seus nós onde os deixaram. O elemento usa a camada superior do navegador (Popover API), então nada da página o cobre e os filtros não alteram as cores do painel. Quando o site abre um <code class="docs-inline-code">&lt;dialog&gt;</code> modal, o widget passa para dentro dele, para continuar clicável, e depois volta. Se o site refizer o documento, ele se recoloca.
                         </p>
                     </div>
 
@@ -332,7 +332,7 @@
                             Aplica só o que for ligado
                         </div>
                         <p class="docs-problem-desc">
-                            Os recursos são regras CSS presas ao atributo <code class="docs-inline-code">data-seeb</code> do <code class="docs-inline-code">&lt;html&gt;</code>. Sem recurso ligado, o atributo não existe e nenhuma regra vale. Os filtros de cor ficam no próprio <code class="docs-inline-code">&lt;html&gt;</code>, o único lugar em que um <code class="docs-inline-code">filter</code> não desloca elementos com <code class="docs-inline-code">position: fixed</code>.
+                            Quase todos os recursos são regras CSS presas ao atributo <code class="docs-inline-code">data-seeb</code> do <code class="docs-inline-code">&lt;html&gt;</code>. Sem recurso ligado, o atributo não existe e nenhuma regra vale. Os filtros de cor ficam no próprio <code class="docs-inline-code">&lt;html&gt;</code>, o único lugar em que um <code class="docs-inline-code">filter</code> não desloca elementos com <code class="docs-inline-code">position: fixed</code>, e também nos modais e popovers, que o navegador desenha fora dele. Alguns recursos precisam marcar elementos: Ampliar Texto escreve <code class="docs-inline-code">font-size</code> e <code class="docs-inline-code">line-height</code> no <code class="docs-inline-code">style</code>, e Linha de Foco, Reduzir Transparência e as fotos de fundo usam atributos <code class="docs-inline-code">data-seeb-*</code>. Ao desligar, tudo volta ao que era.
                         </p>
                     </div>
                 </div>
@@ -375,9 +375,9 @@
                                 <td>Adicione o <code class="docs-inline-code">&lt;script defer&gt;</code> no <code class="docs-inline-code">&lt;head&gt;</code></td>
                             </tr>
                             <tr>
-                                <td><strong>React + Vite / CRA</strong></td>
+                                <td><strong>React (Vite ou CRA)</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>Adicione no <code class="docs-inline-code">index.html</code> da raiz</td>
+                                <td>Vite: no <code class="docs-inline-code">index.html</code> da raiz. CRA: no <code class="docs-inline-code">public/index.html</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Vue + Vite</strong></td>
@@ -397,12 +397,12 @@
                             <tr>
                                 <td><strong>Next.js App Router</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> no layout raiz</td>
+                                <td>Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> no <code class="docs-inline-code">app/layout.tsx</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Nuxt.js</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>Adicione no <code class="docs-inline-code">nuxt.config.ts</code>. Em SSR, o script não executa nada no servidor</td>
+                                <td>Adicione no <code class="docs-inline-code">nuxt.config.ts</code>. Funciona com SSR sem ajuste</td>
                             </tr>
                             <tr>
                                 <td><strong>Vue CLI</strong></td>
@@ -412,12 +412,12 @@
                             <tr>
                                 <td><strong>Angular</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>Adicione no <code class="docs-inline-code">src/index.html</code>. Com SSR, injetar por código requer guard de plataforma</td>
+                                <td>Adicione no <code class="docs-inline-code">src/index.html</code>. Com SSR, só a injeção por código requer guard de plataforma</td>
                             </tr>
                             <tr>
-                                <td><strong>SvelteKit (SSR)</strong></td>
-                                <td><span class="docs-badge docs-badge-partial">~ Com ajuste</span></td>
-                                <td>Use <code class="docs-inline-code">browser</code> guard do SvelteKit antes de injetar o script</td>
+                                <td><strong>SvelteKit</strong></td>
+                                <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
+                                <td>Adicione no <code class="docs-inline-code">&lt;head&gt;</code> do <code class="docs-inline-code">src/app.html</code>. Funciona com SSR sem ajuste</td>
                             </tr>
                         </tbody>
                     </table>
@@ -435,14 +435,14 @@
                     Funcionalidades
                 </h2>
                 <p class="docs-p">
-                    O widget expõe um painel completo de acessibilidade com controles agrupados em cinco categorias. Todas as preferências são salvas automaticamente em <code class="docs-inline-code">localStorage</code> e restauradas na próxima visita. Quase todas têm um atalho de teclado próprio com o modificador <code class="docs-inline-code">Alt +</code>.
+                    O widget expõe um painel completo de acessibilidade com controles agrupados em cinco categorias. Todas as preferências são salvas automaticamente em <code class="docs-inline-code">localStorage</code>, valem para todas as páginas do mesmo domínio e são restauradas na próxima visita. Quase todas têm um atalho de teclado próprio com o modificador <code class="docs-inline-code">Alt +</code>.
                 </p>
 
                 <!-- Daltonismo -->
                 <span class="docs-section-anchor" id="daltonismo" aria-hidden="true"></span>
                 <h3 class="docs-h3">Daltonismo</h3>
                 <p class="docs-p">
-                    Cada filtro calcula a diferença de cor que a pessoa não enxerga e a desloca para cores que ela distingue. Tons de cinza não mudam. A opção Monocromático deixa a página em tons de cinza. Os filtros de daltonismo, contraste, inverter e modo escuro são sempre compostos numa única propriedade <code class="docs-inline-code">filter</code>, aplicada no <code class="docs-inline-code">&lt;html&gt;</code>.
+                    Cada filtro calcula a diferença de cor que a pessoa não enxerga e a desloca para cores que ela distingue. Tons de cinza não mudam. A opção Monocromático deixa a página em tons de cinza. Todos os filtros são compostos numa única propriedade <code class="docs-inline-code">filter</code>, sempre nesta ordem: daltonismo, modo escuro ou inversão, contraste, brilho e saturação.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Opções de filtro de daltonismo">
@@ -467,7 +467,7 @@
                 <span class="docs-section-anchor" id="contraste" aria-hidden="true"></span>
                 <h3 class="docs-h3">Contraste</h3>
                 <p class="docs-p">
-                    Ativa alto contraste via <code class="docs-inline-code">contrast(1.5) saturate(1.5)</code>. Mutuamente combinável com os demais filtros na mesma propriedade <code class="docs-inline-code">filter</code>.
+                    Ativa alto contraste via <code class="docs-inline-code">contrast(1.5) saturate(1.5)</code>. Combina com os demais filtros na mesma propriedade <code class="docs-inline-code">filter</code>. O atalho alterna entre as duas opções.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Opções de contraste">
@@ -479,8 +479,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr><td>Normal</td><td>—</td></tr>
-                            <tr><td>Alto contraste</td><td><code class="docs-inline-code">Alt + C</code></td></tr>
+                            <tr><td>Normal</td><td><code class="docs-inline-code">Alt + C</code></td></tr>
+                            <tr><td>Alto</td><td><code class="docs-inline-code">Alt + C</code></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -489,7 +489,7 @@
                 <span class="docs-section-anchor" id="ampliacao-leitura" aria-hidden="true"></span>
                 <h3 class="docs-h3">Ampliação e Leitura</h3>
                 <p class="docs-p">
-                    Conjunto de controles que melhoram a legibilidade do conteúdo sem alterar o layout da página.
+                    Controles que melhoram a legibilidade do conteúdo. Texto maior ou mais espaçado ocupa mais lugar, então as linhas podem quebrar em outros pontos.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Funcionalidades de ampliação e leitura">
@@ -505,12 +505,12 @@
                             <tr>
                                 <td><strong>Ampliar Texto</strong></td>
                                 <td><code class="docs-inline-code">Alt + T</code></td>
-                                <td>Aumenta o texto em 25%, também em sites que usam tamanhos em <code class="docs-inline-code">px</code>. Imagens e colunas não mudam de tamanho</td>
+                                <td>Aumenta o texto em 25%, também em sites que usam tamanhos em <code class="docs-inline-code">px</code>. Não é um zoom: imagens e larguras em <code class="docs-inline-code">px</code> não mudam. Conteúdo que chega depois também aumenta; texto dentro de SVG, não</td>
                             </tr>
                             <tr>
                                 <td><strong>Espaçamento</strong></td>
                                 <td><code class="docs-inline-code">Alt + E</code></td>
-                                <td>Alterna entre normal, médio e largo: espaço entre letras, palavras e linhas</td>
+                                <td>Alterna entre normal, médio e largo. Médio: letras <code class="docs-inline-code">.08em</code>, palavras <code class="docs-inline-code">.2em</code>, linhas <code class="docs-inline-code">1.6</code>. Largo: letras <code class="docs-inline-code">.15em</code>, palavras <code class="docs-inline-code">.4em</code>, linhas <code class="docs-inline-code">1.8</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Negrito</strong></td>
@@ -520,22 +520,22 @@
                             <tr>
                                 <td><strong>Sublinhar Links</strong></td>
                                 <td><code class="docs-inline-code">Alt + U</code></td>
-                                <td><code class="docs-inline-code">text-decoration: underline</code> com <code class="docs-inline-code">thickness: 2px</code> em todos os <code class="docs-inline-code">&lt;a&gt;</code></td>
+                                <td><code class="docs-inline-code">text-decoration: underline</code> com <code class="docs-inline-code">text-decoration-thickness: 2px</code> em todos os <code class="docs-inline-code">&lt;a href&gt;</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Fonte Legível</strong></td>
                                 <td><code class="docs-inline-code">Alt + L</code></td>
-                                <td>Troca a fonte da página pela Atkinson Hyperlegible, que vem dentro do widget</td>
+                                <td>Troca a fonte da página pela Atkinson Hyperlegible, que vem dentro do widget. Código e ícones feitos com fonte ficam como estão</td>
                             </tr>
                             <tr>
                                 <td><strong>Guia de Leitura</strong></td>
                                 <td><code class="docs-inline-code">Alt + G</code></td>
-                                <td>Régua horizontal que segue o mouse e o foco do teclado. Altura configurável de 10px a 200px</td>
+                                <td>Régua horizontal que segue o mouse e o foco do teclado. Altura configurável de 10px a 200px (padrão: 50px)</td>
                             </tr>
                             <tr>
                                 <td><strong>Linha de Foco</strong></td>
                                 <td><code class="docs-inline-code">Alt + F</code></td>
-                                <td>Destaca o trecho sob o cursor ou com foco, com cor configurável</td>
+                                <td>Pinta o fundo do trecho sob o cursor ou com foco (parágrafo, título, item de lista, célula, link, botão). A cor é configurável, e a do texto se ajusta para continuar legível</td>
                             </tr>
                         </tbody>
                     </table>
@@ -545,7 +545,7 @@
                 <span class="docs-section-anchor" id="leitor-de-voz" aria-hidden="true"></span>
                 <h3 class="docs-h3">Leitor de Voz</h3>
                 <p class="docs-p">
-                    Utiliza a API <code class="docs-inline-code">SpeechSynthesis</code> do navegador para ler em voz alta o texto selecionado pelo usuário ou, se não houver seleção, todo o texto visível da página. Não requer nenhuma dependência externa ou backend.
+                    Utiliza a API <code class="docs-inline-code">SpeechSynthesis</code> do navegador para ler em voz alta o texto selecionado pelo usuário. Sem seleção, lê o conteúdo principal: o primeiro <code class="docs-inline-code">&lt;main&gt;</code>, <code class="docs-inline-code">role="main"</code> ou <code class="docs-inline-code">&lt;article&gt;</code> da página e, se não houver nenhum, o <code class="docs-inline-code">&lt;body&gt;</code> inteiro. Não requer dependência nem backend.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Funcionalidades do leitor de voz">
@@ -561,17 +561,17 @@
                             <tr>
                                 <td><strong>Iniciar / Parar Leitura</strong></td>
                                 <td><code class="docs-inline-code">Alt + V</code></td>
-                                <td>Lê o texto selecionado ou todo o conteúdo da página. Clique novamente para interromper.</td>
+                                <td>Lê o texto selecionado ou o conteúdo principal. Acione de novo para interromper.</td>
                             </tr>
                             <tr>
                                 <td><strong>Voz Feminina / Masculina</strong></td>
                                 <td>—</td>
-                                <td>Filtra as vozes disponíveis no sistema por gênero. Fallback automático se não houver voz do gênero escolhido.</td>
+                                <td>Procura a voz pelo nome, porque o navegador não informa o gênero. Se não achar nenhuma do tipo escolhido, usa outra do mesmo idioma.</td>
                             </tr>
                             <tr>
                                 <td><strong>Velocidade de Leitura</strong></td>
                                 <td>—</td>
-                                <td>Slider de <code class="docs-inline-code">0.5x</code> a <code class="docs-inline-code">2.0x</code>. Trocar velocidade enquanto lendo reinicia o áudio de forma fluida (sem fechar o painel).</td>
+                                <td>Slider de <code class="docs-inline-code">0.5x</code> a <code class="docs-inline-code">2.0x</code>, em passos de 0.1. Trocar a velocidade ou a voz durante a leitura recomeça da frase atual.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -580,9 +580,9 @@
                 <div class="docs-callout docs-callout-warning" role="note">
                     <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">warning</span>
                     <div class="docs-callout-body">
-                        <div class="docs-callout-title">Disponibilidade de vozes</div>
+                        <div class="docs-callout-title">Idioma e disponibilidade de vozes</div>
                         <div class="docs-callout-text">
-                            A lista de vozes disponíveis depende do sistema operacional e do navegador. Nem todos os navegadores expõem vozes em português. O widget tenta primeiro vozes com <code class="docs-inline-code">lang</code> iniciando em <code class="docs-inline-code">pt</code> e faz fallback para qualquer voz disponível. Em ambientes SSR, o leitor de voz nunca é executado — a API <code class="docs-inline-code">SpeechSynthesis</code> não existe no Node.js.
+                            O widget procura vozes no idioma do atributo <code class="docs-inline-code">lang</code> do <code class="docs-inline-code">&lt;html&gt;</code>; sem ele, usa <code class="docs-inline-code">pt-BR</code>. Por isso, declare o idioma correto da página. Se não houver voz nesse idioma, usa qualquer uma disponível. A lista depende do sistema operacional e do navegador, e algumas vozes são online: as do Google no Chrome, por exemplo, enviam o texto lido aos servidores do Google e precisam de internet. Quem faz isso é o navegador, não o widget.
                         </div>
                     </div>
                 </div>
@@ -591,7 +591,7 @@
                 <span class="docs-section-anchor" id="visibilidade" aria-hidden="true"></span>
                 <h3 class="docs-h3">Visibilidade</h3>
                 <p class="docs-p">
-                    Controles que alteram a aparência visual da página inteira. Imagens e vídeos são re-invertidos automaticamente nos modos que aplicam inversão, para manter sua aparência natural.
+                    Controles que alteram a aparência visual da página inteira. Nos modos que invertem as cores, imagens, vídeos, <code class="docs-inline-code">&lt;iframe&gt;</code> e fotos usadas como fundo são invertidos de volta, para manter a aparência natural.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Funcionalidades de visibilidade">
@@ -607,37 +607,37 @@
                             <tr>
                                 <td><strong>Inverter Cores</strong></td>
                                 <td><code class="docs-inline-code">Alt + I</code></td>
-                                <td><code class="docs-inline-code">filter: invert(1)</code> no <code class="docs-inline-code">&lt;html&gt;</code>. Imagens e vídeos são re-invertidos para manter a aparência natural</td>
+                                <td><code class="docs-inline-code">filter: invert(1)</code> no <code class="docs-inline-code">&lt;html&gt;</code>. Mutuamente exclusivo com Modo Escuro</td>
                             </tr>
                             <tr>
                                 <td><strong>Modo Escuro</strong></td>
                                 <td><code class="docs-inline-code">Alt + D</code></td>
-                                <td><code class="docs-inline-code">filter: invert(0.9) hue-rotate(180deg)</code>, com imagens e vídeos re-invertidos. Uma página que já é escura fica como está. Mutuamente exclusivo com Inverter Cores</td>
+                                <td><code class="docs-inline-code">filter: invert(0.9) hue-rotate(180deg)</code> no <code class="docs-inline-code">&lt;html&gt;</code>. Se a cor de fundo do <code class="docs-inline-code">&lt;body&gt;</code> ou do <code class="docs-inline-code">&lt;html&gt;</code> já é escura, a página fica como está e o painel avisa. Mutuamente exclusivo com Inverter Cores</td>
                             </tr>
                             <tr>
                                 <td><strong>Ocultar Imagens</strong></td>
                                 <td><code class="docs-inline-code">Alt + H</code></td>
-                                <td><code class="docs-inline-code">visibility: hidden</code> em <code class="docs-inline-code">img</code>, <code class="docs-inline-code">video</code> e <code class="docs-inline-code">picture</code></td>
+                                <td><code class="docs-inline-code">visibility: hidden</code> em <code class="docs-inline-code">img</code>, <code class="docs-inline-code">video</code> e <code class="docs-inline-code">picture</code>. O espaço delas continua reservado. SVG no próprio HTML e <code class="docs-inline-code">canvas</code> continuam visíveis</td>
                             </tr>
                             <tr>
                                 <td><strong>Ocultar Fundos</strong></td>
                                 <td>—</td>
-                                <td>Remove todas as <code class="docs-inline-code">background-image</code> CSS da página via <code class="docs-inline-code">background-image: none</code>. Imagens <code class="docs-inline-code">&lt;img&gt;</code> permanecem visíveis. Útil para leitura sem distrações visuais.</td>
+                                <td>Aplica <code class="docs-inline-code">background-image: none</code> na página toda, inclusive em <code class="docs-inline-code">::before</code> e <code class="docs-inline-code">::after</code>. Degradês também somem, porque são <code class="docs-inline-code">background-image</code>. Imagens <code class="docs-inline-code">&lt;img&gt;</code> permanecem visíveis. Útil para leitura sem distrações visuais.</td>
                             </tr>
                             <tr>
                                 <td><strong>Parar Animações</strong></td>
                                 <td><code class="docs-inline-code">Alt + P</code></td>
-                                <td>Leva as animações direto ao fim, para nada ficar piscando nem escondido no meio do caminho</td>
+                                <td>Leva animações e transições CSS direto ao fim, para nada ficar piscando nem escondido no meio do caminho. Não alcança GIF, vídeo, <code class="docs-inline-code">canvas</code> nem animação feita por JavaScript</td>
                             </tr>
                             <tr>
                                 <td><strong>Realçar Foco</strong></td>
                                 <td><code class="docs-inline-code">Alt + J</code></td>
-                                <td>Contorno laranja (<code class="docs-inline-code">3px solid #FF6B00</code>) no elemento com foco. Essencial para navegar sem mouse</td>
+                                <td>Contorno laranja (<code class="docs-inline-code">3px solid #FF6B00</code>) e brilho em volta do elemento com foco. Essencial para navegar sem mouse</td>
                             </tr>
                             <tr>
                                 <td><strong>Reduzir Transparência</strong></td>
                                 <td>—</td>
-                                <td>Deixa opaco o que é meio transparente e remove <code class="docs-inline-code">backdrop-filter</code>. O que o site escondeu com <code class="docs-inline-code">opacity: 0</code> continua escondido</td>
+                                <td>Põe <code class="docs-inline-code">opacity: 1</code> no que é meio transparente (acima de 0.05) e remove <code class="docs-inline-code">backdrop-filter</code>. O que o site escondeu com <code class="docs-inline-code">opacity: 0</code> continua escondido. Cores com alfa, como <code class="docs-inline-code">rgba()</code>, não mudam</td>
                             </tr>
                             <tr>
                                 <td><strong>Controle de Brilho</strong></td>
@@ -673,12 +673,12 @@
                             <tr>
                                 <td><strong>Cursor Grande</strong></td>
                                 <td><code class="docs-inline-code">Alt + M</code></td>
-                                <td>Substitui o cursor por um SVG de 32×32px via CSS custom cursor</td>
+                                <td>Substitui o cursor por um SVG de 32×32px via CSS <code class="docs-inline-code">cursor</code>. Com CSP que limita <code class="docs-inline-code">img-src</code>, precisa de <code class="docs-inline-code">data:</code> liberado</td>
                             </tr>
                             <tr>
                                 <td><strong>Links Destacados</strong></td>
                                 <td><code class="docs-inline-code">Alt + K</code></td>
-                                <td>Adiciona <code class="docs-inline-code">outline</code>, <code class="docs-inline-code">background</code> e <code class="docs-inline-code">underline</code> em todos os <code class="docs-inline-code">&lt;a&gt;</code></td>
+                                <td>Adiciona <code class="docs-inline-code">outline</code>, <code class="docs-inline-code">background</code> e <code class="docs-inline-code">underline</code> em todos os <code class="docs-inline-code">&lt;a href&gt;</code></td>
                             </tr>
                         </tbody>
                     </table>
@@ -700,7 +700,7 @@
                 <span class="docs-section-anchor" id="aparencia" aria-hidden="true"></span>
                 <h3 class="docs-h3">Aparência</h3>
                 <p class="docs-p">
-                    As cores do widget são configuráveis diretamente no painel pelo usuário final e salvas no <code class="docs-inline-code">localStorage</code>. O texto do cabeçalho e do painel fica claro ou escuro conforme a cor escolhida, para continuar legível.
+                    As cores do widget são configuráveis diretamente no painel pelo usuário final e salvas no <code class="docs-inline-code">localStorage</code>. O texto do cabeçalho e do painel fica claro ou escuro conforme a cor escolhida, para continuar legível. As variáveis CSS são internas ao Shadow DOM: servem de referência, mas o CSS do site não consegue trocá-las.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Configurações de aparência">
@@ -708,7 +708,7 @@
                         <thead>
                             <tr>
                                 <th scope="col">Campo</th>
-                                <th scope="col">CSS Variable</th>
+                                <th scope="col">Variável CSS (interna)</th>
                                 <th scope="col">Padrão</th>
                             </tr>
                         </thead>
@@ -721,7 +721,7 @@
                             <tr>
                                 <td>Cor do Fundo do Painel</td>
                                 <td><code class="docs-inline-code">--panel</code></td>
-                                <td><code class="docs-inline-code">#E6EDF3</code></td>
+                                <td><code class="docs-inline-code">#e6edf3</code></td>
                             </tr>
                         </tbody>
                     </table>
@@ -731,20 +731,20 @@
                 <span class="docs-section-anchor" id="posicao-widget" aria-hidden="true"></span>
                 <h3 class="docs-h3">Posição do Widget</h3>
                 <p class="docs-p">
-                    O ícone flutuante pode ser reposicionado de duas formas: arrastando livremente ou escolhendo um preset na grade 3×3 dentro do painel.
+                    O botão flutuante pode ser reposicionado de duas formas: arrastando livremente ou escolhendo um preset na grade 3×3 dentro do painel. O painel sempre abre pela direita da tela.
                 </p>
 
                 <div class="docs-problem-list">
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Arrastar</div>
                         <p class="docs-problem-desc">
-                            Clique e arraste o ícone para qualquer lugar da tela, com mouse, toque ou caneta. Se soltar sem mover mais de 5px, o painel abre normalmente.
+                            Clique e arraste o ícone para qualquer lugar da tela, com mouse, toque ou caneta. Um movimento menor que 6px conta como clique e abre o painel. A posição fica salva com o preset <code class="docs-inline-code">custom</code> e as coordenadas em <code class="docs-inline-code">widgetPositionX</code> e <code class="docs-inline-code">widgetPositionY</code>.
                         </p>
                     </div>
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Presets (grade 3×3)</div>
                         <p class="docs-problem-desc">
-                            Oito posições predefinidas acessíveis pelo painel. O preset padrão é <code class="docs-inline-code">right-center</code>.
+                            Oito posições predefinidas acessíveis pelo painel, a 20px das bordas. O preset padrão é <code class="docs-inline-code">right-center</code>.
                         </p>
                         <div class="docs-table-wrapper" role="region" aria-label="Presets de posição disponíveis" style="margin-top:1rem;">
                             <table class="docs-table">
@@ -773,7 +773,7 @@
                 <span class="docs-section-anchor" id="atalhos-teclado" aria-hidden="true"></span>
                 <h3 class="docs-h3">Atalhos de Teclado</h3>
                 <p class="docs-p">
-                    O painel inteiro funciona só com o teclado: <code class="docs-inline-code">Tab</code> chega ao botão, <code class="docs-inline-code">Enter</code> abre e <code class="docs-inline-code">Esc</code> fecha. Os recursos mais usados também têm atalho com <code class="docs-inline-code">Alt +</code> como modificador. Os atalhos funcionam globalmente na página, independentemente do foco atual.
+                    O painel inteiro funciona só com o teclado: <code class="docs-inline-code">Tab</code> chega ao botão, <code class="docs-inline-code">Enter</code> abre e <code class="docs-inline-code">Esc</code>, com o foco no painel, fecha. Os recursos mais usados também têm atalho com <code class="docs-inline-code">Alt +</code> como modificador (<code class="docs-inline-code">Option</code> no Mac). Os atalhos funcionam na página inteira e têm prioridade sobre os do site, com três exceções: combinações com <code class="docs-inline-code">Ctrl</code>, <code class="docs-inline-code">Shift</code>, <code class="docs-inline-code">Cmd</code> ou <code class="docs-inline-code">AltGr</code> são ignoradas; no macOS e no iOS eles não disparam enquanto se digita num campo, porque lá <code class="docs-inline-code">Option</code> serve para escrever caracteres; e não alcançam o que está com foco dentro de um <code class="docs-inline-code">&lt;iframe&gt;</code>.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Tabela completa de atalhos de teclado">
@@ -787,7 +787,7 @@
                         <tbody>
                             <tr><td><code class="docs-inline-code">Alt + A</code></td><td>Abrir/Fechar painel</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + T</code></td><td>Ampliar texto</td></tr>
-                            <tr><td><code class="docs-inline-code">Alt + E</code></td><td>Espaçamento de texto</td></tr>
+                            <tr><td><code class="docs-inline-code">Alt + E</code></td><td>Espaçamento do texto (normal, médio, largo)</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + B</code></td><td>Negrito</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + U</code></td><td>Sublinhar links</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + V</code></td><td>Leitor de Voz (iniciar/parar)</td></tr>
@@ -816,7 +816,7 @@
                 <span class="docs-section-anchor" id="persistencia" aria-hidden="true"></span>
                 <h3 class="docs-h3">Persistência</h3>
                 <p class="docs-p">
-                    Todas as configurações são salvas em <code class="docs-inline-code">localStorage</code> na chave <code class="docs-inline-code">seeb.settings</code>. O objeto completo de estado persistido:
+                    Todas as configurações são salvas em <code class="docs-inline-code">localStorage</code> na chave <code class="docs-inline-code">seeb.settings</code>, em JSON, a partir da primeira mudança feita no painel. Outras abas do mesmo site são atualizadas na hora. Se o navegador bloquear o armazenamento, o widget funciona, só não lembra. O objeto completo, com os valores padrão:
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Schema do localStorage seeb.settings">
@@ -831,16 +831,16 @@
                     <div class="docs-code-body">
                         <pre id="code-localstorage"><span class="tok-punct">{</span>
   fontSizeIncreased<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  textSpacing<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
+  textSpacing<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span> <span class="tok-comment">// 'normal' | 'medium' | 'wide'</span>
   boldText<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   readableFont<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   underlineLinks<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   readingGuide<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  rulerHeight<span class="tok-punct">:</span> <span class="tok-number">50</span><span class="tok-punct">,</span>
+  rulerHeight<span class="tok-punct">:</span> <span class="tok-number">50</span><span class="tok-punct">,</span> <span class="tok-comment">// 10 a 200 (px)</span>
   focusLine<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  focusLineColor<span class="tok-punct">:</span> <span class="tok-string">'#aed5f2'</span><span class="tok-punct">,</span>
-  colorBlindness<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
-  contrast<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
+  focusLineColor<span class="tok-punct">:</span> <span class="tok-string">'#aed5f2'</span><span class="tok-punct">,</span> <span class="tok-comment">// #rrggbb</span>
+  colorBlindness<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span> <span class="tok-comment">// 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'monochromatic'</span>
+  contrast<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span> <span class="tok-comment">// 'normal' | 'high'</span>
   invertColors<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   darkMode<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   hideImages<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
@@ -850,15 +850,15 @@
   pauseAnimations<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   highlightFocus<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   reduceTransparency<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  brightness<span class="tok-punct">:</span> <span class="tok-number">100</span><span class="tok-punct">,</span>
-  saturation<span class="tok-punct">:</span> <span class="tok-number">100</span><span class="tok-punct">,</span>
-  voiceRate<span class="tok-punct">:</span> <span class="tok-number">1</span><span class="tok-punct">,</span>
-  voiceGender<span class="tok-punct">:</span> <span class="tok-string">'female'</span><span class="tok-punct">,</span>
+  brightness<span class="tok-punct">:</span> <span class="tok-number">100</span><span class="tok-punct">,</span> <span class="tok-comment">// 50 a 150 (%)</span>
+  saturation<span class="tok-punct">:</span> <span class="tok-number">100</span><span class="tok-punct">,</span> <span class="tok-comment">// 0 a 200 (%)</span>
+  voiceRate<span class="tok-punct">:</span> <span class="tok-number">1</span><span class="tok-punct">,</span> <span class="tok-comment">// 0.5 a 2</span>
+  voiceGender<span class="tok-punct">:</span> <span class="tok-string">'female'</span><span class="tok-punct">,</span> <span class="tok-comment">// 'female' | 'male'</span>
   widgetIconColor<span class="tok-punct">:</span> <span class="tok-string">'#003667'</span><span class="tok-punct">,</span>
   widgetPanelColor<span class="tok-punct">:</span> <span class="tok-string">'#e6edf3'</span><span class="tok-punct">,</span>
-  widgetPositionPreset<span class="tok-punct">:</span> <span class="tok-string">'right-center'</span><span class="tok-punct">,</span>
-  widgetPositionX<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span>
-  widgetPositionY<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span>
+  widgetPositionPreset<span class="tok-punct">:</span> <span class="tok-string">'right-center'</span><span class="tok-punct">,</span> <span class="tok-comment">// um dos 8 presets ou 'custom'</span>
+  widgetPositionX<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span> <span class="tok-comment">// em px, só com 'custom'</span>
+  widgetPositionY<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span> <span class="tok-comment">// em px, só com 'custom'</span>
 <span class="tok-punct">}</span></pre>
                     </div>
                 </div>
@@ -868,12 +868,11 @@
                     <div class="docs-callout-body">
                         <div class="docs-callout-title">Redefinir Tudo</div>
                         <div class="docs-callout-text">
-                            O atalho <code class="docs-inline-code">Alt + R</code> remove a chave <code class="docs-inline-code">seeb.settings</code> do <code class="docs-inline-code">localStorage</code> e restaura todos os valores para o estado padrão listado acima. Nenhum outro dado do <code class="docs-inline-code">localStorage</code> da aplicação é afetado.
+                            O atalho <code class="docs-inline-code">Alt + R</code> e o botão "Redefinir tudo" removem a chave <code class="docs-inline-code">seeb.settings</code> do <code class="docs-inline-code">localStorage</code>, param a leitura em voz alta e restauram os valores padrão listados acima, inclusive as cores e a posição do botão. Nenhum outro dado do <code class="docs-inline-code">localStorage</code> da aplicação é afetado.
                         </div>
                     </div>
                 </div>
 
-                <!-- CSS Variables -->
             </section>
 
 
@@ -890,9 +889,9 @@
 
                 <!-- ── 5.1 HTML PURO ──────────────────────────────────── -->
                 <span class="docs-section-anchor" id="html-puro" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.1 — HTML Puro</h3>
+                <h3 class="docs-h3">HTML Puro</h3>
                 <p class="docs-p">
-                    O caso mais simples. Adicione a tag <code class="docs-inline-code">&lt;script defer&gt;</code> no <code class="docs-inline-code">&lt;head&gt;</code>. Sem passos adicionais — o widget inicializa automaticamente quando o DOM estiver pronto e aparece no canto inferior da tela.
+                    O caso mais simples. Adicione a tag <code class="docs-inline-code">&lt;script defer&gt;</code> no <code class="docs-inline-code">&lt;head&gt;</code>. Sem passos adicionais: o widget inicia quando o HTML termina de ser lido e aparece no meio da borda direita da tela.
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Integração em HTML puro">
@@ -918,7 +917,7 @@
 
                 <!-- ── 5.2 VITE ───────────────────────────────────────── -->
                 <span class="docs-section-anchor" id="vite" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.2 — Vite (React, Vue, Svelte)</h3>
+                <h3 class="docs-h3">Vite (React, Vue, Svelte)</h3>
                 <p class="docs-p">
                     Projetos Vite têm um <code class="docs-inline-code">index.html</code> na raiz que serve como ponto de entrada. Adicione o script diretamente nele — o Vite não processa essa tag, ela vai ao browser exatamente como está.
                 </p>
@@ -961,7 +960,7 @@
 
                 <!-- ── 5.3 NEXT.JS PAGES ROUTER ──────────────────────── -->
                 <span class="docs-section-anchor" id="nextjs-pages" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.3 — Next.js (Pages Router)</h3>
+                <h3 class="docs-h3">Next.js (Pages Router)</h3>
                 <p class="docs-p">
                     Adicione o script no <code class="docs-inline-code">_document.tsx</code>. Não é preciso nenhum outro ajuste.
                 </p>
@@ -982,7 +981,7 @@
   <span class="tok-keyword">return</span> <span class="tok-punct">(</span>
     <span class="tok-tag">&lt;Html</span> <span class="tok-attr">lang</span><span class="tok-punct">=</span><span class="tok-value">"pt-BR"</span><span class="tok-tag">&gt;</span>
       <span class="tok-tag">&lt;Head&gt;</span>
-        <span class="tok-comment">{/* O widget detecta #__next automaticamente — sem ajuste extra */}</span>
+        <span class="tok-comment">{/* O widget não mexe em #__next: não precisa de ajuste */}</span>
         <span class="tok-tag">&lt;script</span>
           <span class="tok-attr">src</span><span class="tok-punct">=</span><span class="tok-value">"https://seeb-widget.pages.dev/widget.js"</span>
           <span class="tok-attr">defer</span>
@@ -1011,9 +1010,9 @@
 
                 <!-- ── 5.4 NEXT.JS APP ROUTER ─────────────────────────── -->
                 <span class="docs-section-anchor" id="nextjs" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.4 — Next.js (App Router)</h3>
+                <h3 class="docs-h3">Next.js (App Router)</h3>
                 <p class="docs-p">
-                    Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js no layout raiz. Ele carrega o widget depois da hydration e uma única vez, mesmo navegando entre rotas.
+                    Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js no layout raiz. Com a estratégia padrão (<code class="docs-inline-code">afterInteractive</code>), o widget carrega quando a página começa a ficar interativa e uma única vez, mesmo navegando entre rotas.
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Layout Next.js com o widget">
@@ -1056,12 +1055,12 @@
 
                 <!-- ── 5.5 NUXT.JS ────────────────────────────────────── -->
                 <span class="docs-section-anchor" id="nuxtjs" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.5 — Nuxt.js</h3>
+                <h3 class="docs-h3">Nuxt.js</h3>
                 <p class="docs-p">
-                    O widget não executa nada no servidor: sem <code class="docs-inline-code">window</code> e <code class="docs-inline-code">document</code>, o script termina na hora.
+                    No servidor, o Nuxt só escreve a tag no HTML. Quem baixa e executa o widget é o navegador.
                 </p>
                 <p class="docs-p">
-                    Em Nuxt 3 com configuração padrão, adicione o script via <code class="docs-inline-code">nuxt.config.ts</code>:
+                    No Nuxt 3 e no Nuxt 4, adicione o script via <code class="docs-inline-code">nuxt.config.ts</code>:
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Nuxt.js via nuxt.config.ts">
@@ -1089,7 +1088,7 @@
                     </div>
                 </div>
 
-                <p class="docs-p">Ou via plugin client-only, se precisar de mais controle:</p>
+                <p class="docs-p">Ou via plugin client-only, se precisar de mais controle. No Nuxt 4, a pasta é <code class="docs-inline-code">app/plugins/</code>:</p>
 
                 <div class="docs-code-block" role="region" aria-label="Nuxt.js via plugin client-side">
                     <div class="docs-code-header">
@@ -1107,7 +1106,6 @@
 
   <span class="tok-keyword">const</span> script <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'script'</span><span class="tok-punct">)</span>
   script<span class="tok-punct">.</span>src <span class="tok-punct">=</span> <span class="tok-string">'https://seeb-widget.pages.dev/widget.js'</span>
-  script<span class="tok-punct">.</span>defer <span class="tok-punct">=</span> <span class="tok-keyword">true</span>
   document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>script<span class="tok-punct">)</span>
 <span class="tok-punct">})</span></pre>
                     </div>
@@ -1126,7 +1124,7 @@
 
                 <!-- ── 5.6 VUE ─────────────────────────────────────────── -->
                 <span class="docs-section-anchor" id="vue" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.6 — Vue</h3>
+                <h3 class="docs-h3">Vue</h3>
                 <p class="docs-p">
                     A maioria dos projetos Vue usa Vite. Nesses casos, a abordagem mais simples e confiável é adicionar o script diretamente no <code class="docs-inline-code">index.html</code> da raiz.
                 </p>
@@ -1152,7 +1150,7 @@
                 </div>
 
                 <p class="docs-p">
-                    Se preferir injetar programaticamente após a montagem do app — para garantir que o Vue já assumiu o DOM antes do widget inicializar:
+                    Se preferir injetar por código, por exemplo para carregar o widget só em certas condições (a ordem em relação ao Vue não importa):
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Vue via main.js">
@@ -1171,16 +1169,15 @@
 <span class="tok-keyword">const</span> app <span class="tok-punct">=</span> <span class="tok-fn">createApp</span><span class="tok-punct">(</span>App<span class="tok-punct">)</span>
 app<span class="tok-punct">.</span><span class="tok-fn">mount</span><span class="tok-punct">(</span><span class="tok-string">'#app'</span><span class="tok-punct">)</span>
 
-<span class="tok-comment">// Injetar após mount — Vue já controla o DOM nesse ponto</span>
+<span class="tok-comment">// Script criado por código já é assíncrono: não precisa de defer</span>
 <span class="tok-keyword">const</span> script <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'script'</span><span class="tok-punct">)</span>
 script<span class="tok-punct">.</span>src <span class="tok-punct">=</span> <span class="tok-string">'https://seeb-widget.pages.dev/widget.js'</span>
-script<span class="tok-punct">.</span>defer <span class="tok-punct">=</span> <span class="tok-keyword">true</span>
 document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>script<span class="tok-punct">)</span></pre>
                     </div>
                 </div>
 
-                <div class="docs-callout docs-callout-warning" role="note">
-                    <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">warning</span>
+                <div class="docs-callout docs-callout-success" role="note">
+                    <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">check_circle</span>
                     <div class="docs-callout-body">
                         <div class="docs-callout-title"><code class="docs-inline-code">Teleport to="body"</code> funciona</div>
                         <div class="docs-callout-text">
@@ -1192,9 +1189,9 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
 
                 <!-- ── 5.7 ANGULAR ────────────────────────────────────── -->
                 <span class="docs-section-anchor" id="angular" aria-hidden="true"></span>
-                <h3 class="docs-h3">5.7 — Angular</h3>
+                <h3 class="docs-h3">Angular</h3>
                 <p class="docs-p">
-                    A abordagem com menor risco é adicionar o script diretamente no <code class="docs-inline-code">src/index.html</code> do projeto Angular. O widget inicializa antes do bootstrap do framework, o que evita conflitos com o ciclo de vida do Angular.
+                    A abordagem mais simples é adicionar o script diretamente no <code class="docs-inline-code">src/index.html</code> do projeto Angular. Funciona com e sem SSR, porque o widget fica fora do <code class="docs-inline-code">&lt;app-root&gt;</code> e quem o executa é só o navegador.
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Angular via src/index.html">
@@ -1220,7 +1217,7 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                 </div>
 
                 <p class="docs-p">
-                    Para controlar o carregamento via TypeScript — por exemplo, para evitar injeção em ambientes de teste ou aplicar condições específicas:
+                    Para controlar o carregamento via TypeScript — por exemplo, para evitar injeção em ambientes de teste ou aplicar condições específicas. Em projetos criados com o Angular 20 ou mais novo, os arquivos se chamam <code class="docs-inline-code">app.ts</code> e <code class="docs-inline-code">app.html</code>, e a classe, <code class="docs-inline-code">App</code>:
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Angular via AppComponent ngOnInit">
@@ -1245,14 +1242,13 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
 
     <span class="tok-keyword">const</span> script <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'script'</span><span class="tok-punct">)</span>
     script<span class="tok-punct">.</span>src <span class="tok-punct">=</span> <span class="tok-string">'https://seeb-widget.pages.dev/widget.js'</span>
-    script<span class="tok-punct">.</span>defer <span class="tok-punct">=</span> <span class="tok-keyword">true</span>
     document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>script<span class="tok-punct">)</span>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span></pre>
                     </div>
                 </div>
 
-                <p class="docs-p">Se o projeto usa Angular Universal (SSR), adicione um guard de plataforma antes de qualquer operação de DOM:</p>
+                <p class="docs-p">Se você injeta por código e o projeto usa SSR (<code class="docs-inline-code">@angular/ssr</code>, antigo Angular Universal), adicione um guard de plataforma antes de qualquer operação de DOM:</p>
 
                 <div class="docs-code-block" role="region" aria-label="Angular com SSR guard isPlatformBrowser">
                     <div class="docs-code-header">
@@ -1278,7 +1274,6 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
 
     <span class="tok-keyword">const</span> script <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'script'</span><span class="tok-punct">)</span>
     script<span class="tok-punct">.</span>src <span class="tok-punct">=</span> <span class="tok-string">'https://seeb-widget.pages.dev/widget.js'</span>
-    script<span class="tok-punct">.</span>defer <span class="tok-punct">=</span> <span class="tok-keyword">true</span>
     document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>script<span class="tok-punct">)</span>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span></pre>
@@ -1291,9 +1286,9 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                         <div class="docs-callout-title">Ressalvas específicas do Angular</div>
                         <div class="docs-callout-text">
                             <ul>
-                                <li><strong>Zone.js</strong>: scripts injetados via <code class="docs-inline-code">createElement</code> fora do contexto do Angular não são interceptados pelo zone.js. O widget não dispara detecção de mudanças do Angular — isso é esperado e inofensivo, pois o widget opera de forma completamente independente.</li>
+                                <li><strong>Zone.js</strong>: o navegador executa o arquivo do widget fora da zona do Angular (<code class="docs-inline-code">NgZone</code>), mesmo quando a tag é criada por um componente. Por isso os eventos do widget não disparam detecção de mudanças. É o esperado, já que ele não depende do Angular.</li>
                                 <li><strong>CSP restritivo</strong>: se o projeto Angular usa Content Security Policy, adicione <code class="docs-inline-code">https://seeb-widget.pages.dev</code> à diretiva <code class="docs-inline-code">script-src</code>.</li>
-                                <li><strong>Angular Universal / SSR</strong>: sempre use o guard <code class="docs-inline-code">isPlatformBrowser</code> antes de qualquer operação com <code class="docs-inline-code">document</code> ou <code class="docs-inline-code">window</code>. O código do widget não deve executar no contexto Node.js.</li>
+                                <li><strong>SSR</strong>: use o guard <code class="docs-inline-code">isPlatformBrowser</code> antes de qualquer operação sua com <code class="docs-inline-code">document</code> ou <code class="docs-inline-code">window</code>. Com a tag no <code class="docs-inline-code">src/index.html</code>, nenhum guard é necessário.</li>
                             </ul>
                         </div>
                     </div>
@@ -1320,7 +1315,7 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                         <div class="docs-problem-title">Widget não aparece na tela</div>
                         <p class="docs-problem-desc">
                             <strong>Causa:</strong> O arquivo não carregou: endereço errado, bloqueador de conteúdo ou CSP.<br><br>
-                            <strong>Solução:</strong> Abra o console e a aba Rede do navegador e confira se <code class="docs-inline-code">widget.js</code> foi baixado. O momento do carregamento não importa.
+                            <strong>Solução:</strong> Abra o console e a aba Rede do navegador e confira se <code class="docs-inline-code">widget.js</code> foi baixado. O momento do carregamento não importa. Se ele foi baixado, veja se uma cópia antiga hospedada por você carrega antes: a primeira a iniciar vale, e a outra não monta.
                         </p>
                     </div>
 
@@ -1335,8 +1330,8 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Widget aparece duplicado</div>
                         <p class="docs-problem-desc">
-                            <strong>Causa:</strong> Duas cópias diferentes do widget na mesma página, por exemplo uma da versão 1 hospedada por você e a atual.<br><br>
-                            <strong>Solução:</strong> Deixe só uma. O mesmo script carregado duas vezes, ou o widget junto com a extensão SeeB, já aparece uma vez só.
+                            <strong>Causa:</strong> A página mostra outra página do site num <code class="docs-inline-code">&lt;iframe&gt;</code>, e as duas carregam o widget. Cada documento monta o seu.<br><br>
+                            <strong>Solução:</strong> Carregue o script só na página de fora, por exemplo quando <code class="docs-inline-code">window.top === window.self</code>. No mesmo documento isso não acontece: script carregado duas vezes, versão 1 junto com a atual ou widget junto com a extensão SeeB aparecem uma vez só.
                         </p>
                     </div>
 
@@ -1344,15 +1339,15 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                         <div class="docs-problem-title">Script bloqueado por CSP</div>
                         <p class="docs-problem-desc">
                             <strong>Causa:</strong> O projeto tem uma Content Security Policy que não permite carregar scripts de domínios externos não listados.<br><br>
-                            <strong>Solução:</strong> Adicione <code class="docs-inline-code">https://seeb-widget.pages.dev</code> à diretiva <code class="docs-inline-code">script-src</code> do seu CSP. Como alternativa, faça o self-hosting do <code class="docs-inline-code">widget.js</code> a partir do repositório público.
+                            <strong>Solução:</strong> Adicione <code class="docs-inline-code">https://seeb-widget.pages.dev</code> à diretiva <code class="docs-inline-code">script-src</code> do seu CSP. Se a política limita <code class="docs-inline-code">img-src</code>, inclua <code class="docs-inline-code">data:</code> para o Cursor Grande. Se ela usa <code class="docs-inline-code">strict-dynamic</code>, a lista de domínios é ignorada: ponha o <code class="docs-inline-code">nonce</code> na tag do widget. Como alternativa, hospede você mesmo: baixe o <code class="docs-inline-code">widget.js</code> do endereço oficial ou gere com <code class="docs-inline-code">npm run build</code> no repositório.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
-                        <div class="docs-problem-title">Widget não funciona em páginas específicas</div>
+                        <div class="docs-problem-title">Um recurso não muda parte da página</div>
                         <p class="docs-problem-desc">
-                            <strong>Causa:</strong> Algumas páginas usam tecnologias proprietárias ou estruturas de DOM não convencionais que impedem o widget de aplicar seus estilos corretamente. É um comportamento esperado para casos extremos — não um bug.<br><br>
-                            <strong>Solução:</strong> Reporte a página no repositório via issue com o domínio e uma descrição do problema. A equipe avalia caso a caso.
+                            <strong>Causa:</strong> Aquele trecho está num <code class="docs-inline-code">&lt;iframe&gt;</code>, no Shadow DOM de outro componente ou desenhado em <code class="docs-inline-code">canvas</code>, ou o site define o mesmo estilo com <code class="docs-inline-code">!important</code> no atributo <code class="docs-inline-code">style</code>. O CSS do widget não alcança esses casos; os filtros de cor alcançam.<br><br>
+                            <strong>Solução:</strong> No que for seu, prefira HTML comum e evite <code class="docs-inline-code">!important</code> no <code class="docs-inline-code">style</code>. Se não for nenhum desses casos, abra uma issue no repositório com o endereço da página e o que aconteceu.
                         </p>
                     </div>
 
@@ -1373,11 +1368,11 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                 <ul class="docs-why-list">
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>Sempre use <code class="docs-inline-code">defer</code></strong>. Evita bloqueio de render e garante que o DOM está disponível quando o widget executa.</span>
+                        <span><strong>Use <code class="docs-inline-code">defer</code> na tag</strong>. Evita bloqueio de render. Só não faz diferença em scripts criados por código, que já são assíncronos.</span>
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>Prefira o endereço oficial a uma cópia</strong>. Correções e recursos novos chegam sem você mudar nada.</span>
+                        <span><strong>Prefira o endereço oficial a uma cópia</strong>. Correções e recursos novos chegam sem você mudar nada. Por isso, não use o atributo <code class="docs-inline-code">integrity</code>: ele bloquearia o widget na próxima atualização.</span>
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
@@ -1397,7 +1392,11 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>Em projetos com CSP</strong>, configure o allowlist antes de implantar em produção. Um CSP que bloqueia scripts externos silencia o widget sem gerar erros visíveis ao usuário.</span>
+                        <span><strong>Declare o <code class="docs-inline-code">lang</code> do <code class="docs-inline-code">&lt;html&gt;</code> e use um <code class="docs-inline-code">&lt;main&gt;</code></strong>. A leitura em voz alta escolhe a voz pelo idioma e começa pelo conteúdo principal.</span>
+                    </li>
+                    <li>
+                        <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
+                        <span><strong>Em projetos com CSP</strong>, configure o allowlist antes de implantar em produção. Um CSP que bloqueia scripts externos silencia o widget sem gerar erros visíveis ao usuário. O aviso aparece só no console.</span>
                     </li>
                 </ul>
             </section>
@@ -1421,28 +1420,28 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">100% Gratuito, Para Sempre</div>
                         <p class="docs-problem-desc">
-                            Não existe plano pago, tier premium, limite de uso ou intenção de monetização. O widget é gratuito para qualquer projeto — pessoal, comercial ou educacional. Não há roadmap de cobrança.
+                            Não existe plano pago, tier premium, limite de uso ou intenção de monetização. O widget é gratuito para qualquer projeto — pessoal, comercial ou educacional — e tem licença MIT. Não há roadmap de cobrança.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Zero Coleta de Dados</div>
                         <p class="docs-problem-desc">
-                            O widget não faz nenhuma chamada externa durante o uso do usuário. Sem analytics, telemetria, rastreamento ou envio de informações a servidores. As preferências de acessibilidade são salvas apenas em <code class="docs-inline-code">localStorage</code> — no dispositivo do próprio usuário. Nenhum dado sai do navegador.
+                            O widget não faz nenhuma chamada externa durante o uso do usuário. Sem analytics, telemetria, rastreamento ou envio de informações a servidores. As preferências de acessibilidade são salvas apenas em <code class="docs-inline-code">localStorage</code> — no dispositivo do próprio usuário. A leitura em voz alta usa as vozes do navegador, e as que são online enviam o texto lido ao fornecedor da voz, como o Google no Chrome.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Client-Side Only</div>
                         <p class="docs-problem-desc">
-                            Todo o processamento acontece no navegador. Não há backend, não há dependência de infraestrutura externa além do carregamento inicial do <code class="docs-inline-code">widget.js</code>. Uma vez carregado, funciona offline. Falhas de rede após o carregamento inicial não afetam o funcionamento.
+                            Todo o processamento acontece no navegador. Não há backend, não há dependência de infraestrutura externa além do carregamento inicial do <code class="docs-inline-code">widget.js</code>. Com a página aberta, falhas de rede não afetam o funcionamento, exceto nas vozes online da leitura em voz alta.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Open Source e Auditável</div>
                         <p class="docs-problem-desc">
-                            O código-fonte está disponível publicamente. Qualquer desenvolvedor pode auditar o que o widget faz, propor melhorias ou reportar problemas. Não há código ofuscado ou comportamento escondido. O que está documentado aqui reflete exatamente o que o código faz.
+                            O código-fonte está disponível publicamente. Qualquer desenvolvedor pode auditar o que o widget faz, propor melhorias ou reportar problemas. O <code class="docs-inline-code">widget.js</code> publicado é minificado para baixar mais rápido, e o código legível está no repositório. Esta documentação foi conferida com a versão 2.1.0.
                         </p>
                     </div>
 
