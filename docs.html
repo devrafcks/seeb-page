@@ -57,7 +57,7 @@
                     <ul class="sidebar-nav" role="list">
                         <li><a href="#introducao" class="sidebar-link">O que é o SeeB Widget</a></li>
                         <li><a href="#quando-usar" class="sidebar-link">Quando usar</a></li>
-                        <li><a href="#quando-nao-usar" class="sidebar-link">Quando não usar</a></li>
+                        <li><a href="#quando-nao-usar" class="sidebar-link">Limites</a></li>
                     </ul>
                 </div>
 
@@ -95,7 +95,6 @@
                         <li><a href="#posicao-widget" class="sidebar-link">Posição do Widget</a></li>
                         <li><a href="#atalhos-teclado" class="sidebar-link">Atalhos de Teclado</a></li>
                         <li><a href="#persistencia" class="sidebar-link">Persistência</a></li>
-                        <li><a href="#css-variables" class="sidebar-link">CSS Variables</a></li>
                     </ul>
                 </div>
 
@@ -107,13 +106,7 @@
                         <li><a href="#html-puro" class="sidebar-link">HTML Puro</a></li>
                         <li><a href="#vite" class="sidebar-link">Vite</a></li>
                         <li><a href="#nextjs-pages" class="sidebar-link">Next.js (Pages Router)</a></li>
-                        <li>
-                            <a href="#nextjs" class="sidebar-link">Next.js (App Router)</a>
-                            <ul class="sidebar-nav-sub" role="list">
-                                <li><a href="#nextjs-problemas" class="sidebar-link">Por que quebra</a></li>
-                                <li><a href="#nextjs-solucao" class="sidebar-link">Solução completa</a></li>
-                            </ul>
-                        </li>
+                        <li><a href="#nextjs" class="sidebar-link">Next.js (App Router)</a></li>
                         <li><a href="#nuxtjs" class="sidebar-link">Nuxt.js</a></li>
                         <li><a href="#vue" class="sidebar-link">Vue</a></li>
                         <li><a href="#angular" class="sidebar-link">Angular</a></li>
@@ -178,16 +171,16 @@
                 <span class="docs-section-anchor" id="o-que-e" aria-hidden="true"></span>
                 <h3 class="docs-h3">O que é o SeeB Widget</h3>
                 <p class="docs-p">
-                    O SeeB Widget é um painel de acessibilidade <strong>client-side</strong> que você adiciona a qualquer site com uma única tag <code class="docs-inline-code">&lt;script&gt;</code>. Ele injeta um Custom Element (<code class="docs-inline-code">&lt;seeb-widget&gt;</code>) no DOM, expondo controles de acessibilidade aos usuários finais: ajuste de tamanho de fonte, contraste, filtros de daltonismo, modo de foco e espaçamento de texto.
+                    O SeeB Widget é um painel de acessibilidade <strong>client-side</strong> que você adiciona a qualquer site com uma única tag <code class="docs-inline-code">&lt;script&gt;</code>. Ele injeta um Custom Element (<code class="docs-inline-code">&lt;seeb-widget&gt;</code>) no DOM, expondo controles de acessibilidade aos usuários finais: tamanho do texto, contraste, filtros de daltonismo, leitura em voz alta, modo de foco e espaçamento.
                 </p>
                 <p class="docs-p">
-                    Tudo acontece no navegador. O widget não faz chamadas externas durante o uso, não coleta dados e não depende de nenhum backend. As preferências do usuário são salvas em <code class="docs-inline-code">localStorage</code>.
+                    Tudo acontece no navegador. Fonte e ícone vão dentro do próprio arquivo: depois de carregado, o widget não faz nenhuma chamada externa, não coleta dados e não depende de backend. As preferências do usuário são salvas em <code class="docs-inline-code">localStorage</code>.
                 </p>
 
                 <span class="docs-section-anchor" id="quando-usar" aria-hidden="true"></span>
                 <h3 class="docs-h3">Quando usar</h3>
                 <p class="docs-p">
-                    O widget é adequado para qualquer projeto que renderize HTML no browser sem restrições severas sobre manipulação do DOM global. Funciona bem em:
+                    O widget é adequado para qualquer projeto que renderize HTML no browser. Ele não move nem envolve os elementos da página. Funciona em:
                 </p>
                 <ul class="docs-why-list">
                     <li>
@@ -200,7 +193,7 @@
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        Next.js Pages Router e App Router — com os ajustes documentados neste guia
+                        Next.js Pages Router e App Router
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
@@ -208,7 +201,7 @@
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        Aplicações Angular — com as ressalvas desta documentação
+                        Aplicações Angular
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
@@ -217,17 +210,17 @@
                 </ul>
 
                 <span class="docs-section-anchor" id="quando-nao-usar" aria-hidden="true"></span>
-                <h3 class="docs-h3">Quando não usar</h3>
+                <h3 class="docs-h3">Limites</h3>
                 <div class="docs-callout docs-callout-warning" role="note">
                     <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">warning</span>
                     <div class="docs-callout-body">
-                        <div class="docs-callout-title">Cenários com risco real de conflito</div>
+                        <div class="docs-callout-title">O que saber antes de instalar</div>
                         <div class="docs-callout-text">
                             <ul>
-                                <li>Projetos que manipulam diretamente os filhos imediatos do <code class="docs-inline-code">&lt;body&gt;</code> por fora do framework — o widget cria um wrapper em torno deles e pode desorganizar referências DOM</li>
-                                <li>Ambientes com CSP (Content Security Policy) restritivo que bloqueia scripts de domínios externos sem allowlist explícita</li>
-                                <li>Microfrontends com múltiplos runtimes independentes gerenciando o mesmo <code class="docs-inline-code">&lt;body&gt;</code></li>
-                                <li>Projetos que já possuem outro widget de acessibilidade que também manipula o DOM global do body</li>
+                                <li>Com CSP (Content Security Policy) restritiva, libere <code class="docs-inline-code">https://seeb-widget.pages.dev</code> em <code class="docs-inline-code">script-src</code>. Nada mais é necessário</li>
+                                <li>Conteúdo dentro de <code class="docs-inline-code">&lt;iframe&gt;</code> ou do Shadow DOM de outros componentes recebe os filtros de cor, mas não os ajustes de texto</li>
+                                <li>Se o projeto já tem outro widget de acessibilidade, escolha um: dois ajustes de texto ao mesmo tempo se somam</li>
+                                <li>Navegadores anteriores ao Chrome 114, Firefox 125 e Safari 17 abrem o painel, mas ele também recebe os filtros de cor</li>
                             </ul>
                         </div>
                     </div>
@@ -299,7 +292,7 @@
                     Como funciona internamente
                 </h2>
                 <p class="docs-p">
-                    Entender o que o widget faz ao inicializar é essencial para prever e evitar conflitos em ambientes mais complexos.
+                    O que acontece do carregamento do script até um recurso ser ligado.
                 </p>
 
                 <div class="docs-problem-list">
@@ -316,30 +309,30 @@
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">
                             <div class="docs-problem-number" aria-label="Passo 1">1</div>
-                            Aguarda o <code class="docs-inline-code">DOMContentLoaded</code>
+                            Espera a página estar pronta
                         </div>
                         <p class="docs-problem-desc">
-                            O widget registra um listener para o evento <code class="docs-inline-code">DOMContentLoaded</code>. Quando dispara, ele verifica se um <code class="docs-inline-code">&lt;seeb-widget&gt;</code> já existe no DOM. Se não existir, cria e injeta no <code class="docs-inline-code">&lt;body&gt;</code>. Em HTML estático e SPAs com Vite, esse evento sempre dispara antes da execução do widget — não há problema. Em Next.js App Router com carregamento tardio do script, o evento pode já ter disparado quando o script é finalmente executado.
+                            Se o documento ainda está carregando, o widget espera o <code class="docs-inline-code">DOMContentLoaded</code>. Se já carregou, começa na hora. Por isso o carregamento tardio, como o do Next.js, funciona sem código extra.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">
                             <div class="docs-problem-number" aria-label="Passo 2">2</div>
-                            Cria o wrapper <code class="docs-inline-code">#seeb-content-wrapper</code> (com detecção de framework)
+                            Adiciona um único elemento, <code class="docs-inline-code">&lt;seeb-widget&gt;</code>
                         </div>
                         <p class="docs-problem-desc">
-                            O widget chama <code class="docs-inline-code">wrapContent()</code>, que primeiro verifica se existe um <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code>. Se já existir, não faz nada. Se não existir, ele procura por raízes de framework conhecidas nesta ordem: <code class="docs-inline-code">#__next</code> (Next.js), <code class="docs-inline-code">#__nuxt</code> (Nuxt.js), <code class="docs-inline-code">#app</code> (Vue / SPAs genéricos), <code class="docs-inline-code">[ng-version]</code> ou <code class="docs-inline-code">getAllAngularRootElements()[0]</code> (Angular). Se encontrar uma dessas raízes, cria o wrapper e move <strong>apenas esse elemento raiz</strong> para dentro dele — sem tocar em outros nós do body. Sem framework detectado, move todos os filhos do body como antes.
+                            Ele entra no fim do <code class="docs-inline-code">&lt;body&gt;</code>, e o botão e o painel ficam isolados no Shadow DOM dele. <strong>Nenhum elemento da página é movido, envolvido ou removido</strong>: menus fixos continuam fixos e o React, o Vue e o Angular encontram seus nós onde os deixaram. O elemento usa a camada superior do navegador (Popover API), então nada da página o cobre e os filtros não alteram as cores do painel.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">
                             <div class="docs-problem-number" aria-label="Passo 3">3</div>
-                            Injeta o elemento <code class="docs-inline-code">&lt;seeb-widget&gt;</code>
+                            Aplica só o que for ligado
                         </div>
                         <p class="docs-problem-desc">
-                            O Custom Element é adicionado diretamente ao <code class="docs-inline-code">&lt;body&gt;</code> — fora do wrapper. Ele contém o painel de controles via Shadow DOM e toda a lógica de persistência de preferências em <code class="docs-inline-code">localStorage</code>. Opera como overlay independente e não interfere com o conteúdo da página.
+                            Os recursos são regras CSS presas ao atributo <code class="docs-inline-code">data-seeb</code> do <code class="docs-inline-code">&lt;html&gt;</code>. Sem recurso ligado, o atributo não existe e nenhuma regra vale. Os filtros de cor ficam no próprio <code class="docs-inline-code">&lt;html&gt;</code>, o único lugar em que um <code class="docs-inline-code">filter</code> não desloca elementos com <code class="docs-inline-code">position: fixed</code>.
                         </p>
                     </div>
                 </div>
@@ -347,9 +340,9 @@
                 <div class="docs-callout docs-callout-info" role="note">
                     <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">lightbulb</span>
                     <div class="docs-callout-body">
-                        <div class="docs-callout-title">Por que a maioria dos frameworks funciona sem ajuste manual</div>
+                        <div class="docs-callout-title">Vindo da versão 1?</div>
                         <div class="docs-callout-text">
-                            A detecção automática de raízes de framework no passo 2 resolve a maioria dos conflitos: Next.js Pages Router (<code class="docs-inline-code">#__next</code>), Nuxt.js (<code class="docs-inline-code">#__nuxt</code>), Vue CLI e SPAs genéricos (<code class="docs-inline-code">#app</code>) e Angular (<code class="docs-inline-code">[ng-version]</code>) são todos detectados. O widget envolve apenas o elemento raiz do framework, sem mover os demais nós do body. A exceção é o <strong>Next.js App Router</strong>, cujo ciclo de vida SSR/hydration exige os ajustes adicionais documentados abaixo.
+                            A versão 1 movia a página para dentro de <code class="docs-inline-code">#seeb-content-wrapper</code> e precisava de ajustes no Next.js. A versão 2 não precisa. Se o seu projeto criou essa <code class="docs-inline-code">&lt;div&gt;</code> ou o <code class="docs-inline-code">&lt;seeb-widget&gt;</code> à mão, tudo continua funcionando e você pode remover quando quiser.
                         </div>
                     </div>
                 </div>
@@ -389,7 +382,7 @@
                             <tr>
                                 <td><strong>Vue + Vite</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>Adicione no <code class="docs-inline-code">index.html</code>; atenção se usar <code class="docs-inline-code">Teleport to="body"</code></td>
+                                <td>Adicione no <code class="docs-inline-code">index.html</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Astro</strong></td>
@@ -399,27 +392,27 @@
                             <tr>
                                 <td><strong>Next.js Pages Router</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>O widget detecta <code class="docs-inline-code">#__next</code> automaticamente e envolve apenas esse nó — sem ajustes manuais na maioria dos casos</td>
+                                <td>Adicione no <code class="docs-inline-code">_document.tsx</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Next.js App Router</strong></td>
-                                <td><span class="docs-badge docs-badge-partial">~ Com ajuste</span></td>
-                                <td>Requer componente Client + wrapper no layout — veja o guia completo abaixo</td>
+                                <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
+                                <td>Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> no layout raiz</td>
                             </tr>
                             <tr>
                                 <td><strong>Nuxt.js</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>O widget detecta <code class="docs-inline-code">#__nuxt</code> automaticamente; em SSR, o guard interno bloqueia execução no servidor</td>
+                                <td>Adicione no <code class="docs-inline-code">nuxt.config.ts</code>. Em SSR, o script não executa nada no servidor</td>
                             </tr>
                             <tr>
                                 <td><strong>Vue CLI</strong></td>
                                 <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
-                                <td>O widget detecta <code class="docs-inline-code">#app</code> automaticamente</td>
+                                <td>Adicione no <code class="docs-inline-code">public/index.html</code></td>
                             </tr>
                             <tr>
                                 <td><strong>Angular</strong></td>
-                                <td><span class="docs-badge docs-badge-partial">~ Com ajuste</span></td>
-                                <td>O widget detecta <code class="docs-inline-code">[ng-version]</code> automaticamente; com Angular Universal (SSR) requer guard de plataforma</td>
+                                <td><span class="docs-badge docs-badge-yes">✓ Sim</span></td>
+                                <td>Adicione no <code class="docs-inline-code">src/index.html</code>. Com SSR, injetar por código requer guard de plataforma</td>
                             </tr>
                             <tr>
                                 <td><strong>SvelteKit (SSR)</strong></td>
@@ -442,14 +435,14 @@
                     Funcionalidades
                 </h2>
                 <p class="docs-p">
-                    O widget expõe um painel completo de acessibilidade com controles agrupados em cinco categorias. Todas as preferências são salvas automaticamente em <code class="docs-inline-code">localStorage</code> e restauradas na próxima visita. Cada funcionalidade tem um atalho de teclado próprio com o modificador <code class="docs-inline-code">Alt +</code>.
+                    O widget expõe um painel completo de acessibilidade com controles agrupados em cinco categorias. Todas as preferências são salvas automaticamente em <code class="docs-inline-code">localStorage</code> e restauradas na próxima visita. Quase todas têm um atalho de teclado próprio com o modificador <code class="docs-inline-code">Alt +</code>.
                 </p>
 
                 <!-- Daltonismo -->
                 <span class="docs-section-anchor" id="daltonismo" aria-hidden="true"></span>
                 <h3 class="docs-h3">Daltonismo</h3>
                 <p class="docs-p">
-                    Aplica filtros SVG <code class="docs-inline-code">feColorMatrix</code> combinados com outros filtros ativos via inline style. Os filtros de daltonismo, contraste, inverter e modo escuro são sempre compostos numa única propriedade <code class="docs-inline-code">filter</code>, eliminando conflitos de especificidade CSS.
+                    Cada filtro calcula a diferença de cor que a pessoa não enxerga e a desloca para cores que ela distingue. Tons de cinza não mudam. A opção Monocromático deixa a página em tons de cinza. Os filtros de daltonismo, contraste, inverter e modo escuro são sempre compostos numa única propriedade <code class="docs-inline-code">filter</code>, aplicada no <code class="docs-inline-code">&lt;html&gt;</code>.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Opções de filtro de daltonismo">
@@ -512,12 +505,12 @@
                             <tr>
                                 <td><strong>Ampliar Texto</strong></td>
                                 <td><code class="docs-inline-code">Alt + T</code></td>
-                                <td>Alterna <code class="docs-inline-code">font-size</code> entre 100% e 125% no <code class="docs-inline-code">&lt;html&gt;</code></td>
+                                <td>Aumenta o texto em 25%, também em sites que usam tamanhos em <code class="docs-inline-code">px</code>. Imagens e colunas não mudam de tamanho</td>
                             </tr>
                             <tr>
                                 <td><strong>Espaçamento</strong></td>
                                 <td><code class="docs-inline-code">Alt + E</code></td>
-                                <td><code class="docs-inline-code">word-spacing: 2px</code>, <code class="docs-inline-code">letter-spacing: 0.12em</code>, <code class="docs-inline-code">line-height: 1.8</code></td>
+                                <td>Alterna entre normal, médio e largo: espaço entre letras, palavras e linhas</td>
                             </tr>
                             <tr>
                                 <td><strong>Negrito</strong></td>
@@ -530,14 +523,19 @@
                                 <td><code class="docs-inline-code">text-decoration: underline</code> com <code class="docs-inline-code">thickness: 2px</code> em todos os <code class="docs-inline-code">&lt;a&gt;</code></td>
                             </tr>
                             <tr>
+                                <td><strong>Fonte Legível</strong></td>
+                                <td><code class="docs-inline-code">Alt + L</code></td>
+                                <td>Troca a fonte da página pela Atkinson Hyperlegible, que vem dentro do widget</td>
+                            </tr>
+                            <tr>
                                 <td><strong>Guia de Leitura</strong></td>
                                 <td><code class="docs-inline-code">Alt + G</code></td>
-                                <td>Régua horizontal que segue o mouse, com throttle via <code class="docs-inline-code">requestAnimationFrame</code>. Altura configurável via slider (10px a 200px)</td>
+                                <td>Régua horizontal que segue o mouse e o foco do teclado. Altura configurável de 10px a 200px</td>
                             </tr>
                             <tr>
                                 <td><strong>Linha de Foco</strong></td>
                                 <td><code class="docs-inline-code">Alt + F</code></td>
-                                <td>Destaca o elemento sob o cursor com cor de fundo configurável via color picker</td>
+                                <td>Destaca o trecho sob o cursor ou com foco, com cor configurável</td>
                             </tr>
                         </tbody>
                     </table>
@@ -609,12 +607,12 @@
                             <tr>
                                 <td><strong>Inverter Cores</strong></td>
                                 <td><code class="docs-inline-code">Alt + I</code></td>
-                                <td><code class="docs-inline-code">filter: invert(1)</code> no wrapper de conteúdo. Imagens e vídeos são re-invertidos para manter aparência natural</td>
+                                <td><code class="docs-inline-code">filter: invert(1)</code> no <code class="docs-inline-code">&lt;html&gt;</code>. Imagens e vídeos são re-invertidos para manter a aparência natural</td>
                             </tr>
                             <tr>
                                 <td><strong>Modo Escuro</strong></td>
                                 <td><code class="docs-inline-code">Alt + D</code></td>
-                                <td><code class="docs-inline-code">filter: invert(0.9) hue-rotate(180deg)</code>. Imagens e vídeos re-invertidos. Mutuamente exclusivo com Inverter Cores</td>
+                                <td><code class="docs-inline-code">filter: invert(0.9) hue-rotate(180deg)</code>, com imagens e vídeos re-invertidos. Uma página que já é escura fica como está. Mutuamente exclusivo com Inverter Cores</td>
                             </tr>
                             <tr>
                                 <td><strong>Ocultar Imagens</strong></td>
@@ -629,22 +627,22 @@
                             <tr>
                                 <td><strong>Parar Animações</strong></td>
                                 <td><code class="docs-inline-code">Alt + P</code></td>
-                                <td><code class="docs-inline-code">animation-play-state: paused</code> e <code class="docs-inline-code">transition-duration: 0ms</code> em todos os elementos</td>
+                                <td>Leva as animações direto ao fim, para nada ficar piscando nem escondido no meio do caminho</td>
                             </tr>
                             <tr>
                                 <td><strong>Realçar Foco</strong></td>
                                 <td><code class="docs-inline-code">Alt + J</code></td>
-                                <td>Adiciona outline laranja visível (<code class="docs-inline-code">3px solid #FF6B00</code>) em todos os elementos focados via teclado (<code class="docs-inline-code">:focus</code> / <code class="docs-inline-code">:focus-visible</code>). Essencial para navegação sem mouse.</td>
+                                <td>Contorno laranja (<code class="docs-inline-code">3px solid #FF6B00</code>) no elemento com foco. Essencial para navegar sem mouse</td>
                             </tr>
                             <tr>
                                 <td><strong>Reduzir Transparência</strong></td>
                                 <td>—</td>
-                                <td>Força <code class="docs-inline-code">opacity: 1</code> e remove <code class="docs-inline-code">backdrop-filter</code> em todos os elementos, tornando sobreposições semi-transparentes completamente opacas.</td>
+                                <td>Deixa opaco o que é meio transparente e remove <code class="docs-inline-code">backdrop-filter</code>. O que o site escondeu com <code class="docs-inline-code">opacity: 0</code> continua escondido</td>
                             </tr>
                             <tr>
                                 <td><strong>Controle de Brilho</strong></td>
                                 <td>—</td>
-                                <td>Slider de 50% a 150%. Aplica <code class="docs-inline-code">brightness()</code> na cadeia de filtros CSS do wrapper de conteúdo. Composto com demais filtros ativos.</td>
+                                <td>Slider de 50% a 150%. Compõe com os demais filtros ativos</td>
                             </tr>
                             <tr>
                                 <td><strong>Controle de Saturação</strong></td>
@@ -702,7 +700,7 @@
                 <span class="docs-section-anchor" id="aparencia" aria-hidden="true"></span>
                 <h3 class="docs-h3">Aparência</h3>
                 <p class="docs-p">
-                    As cores do widget são configuráveis diretamente no painel pelo usuário final e salvas no <code class="docs-inline-code">localStorage</code>. As variáveis CSS internas do widget também podem ser sobrescritas via tema.
+                    As cores do widget são configuráveis diretamente no painel pelo usuário final e salvas no <code class="docs-inline-code">localStorage</code>. O texto do cabeçalho e do painel fica claro ou escuro conforme a cor escolhida, para continuar legível.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Configurações de aparência">
@@ -717,12 +715,12 @@
                         <tbody>
                             <tr>
                                 <td>Cor do Ícone e Cabeçalho</td>
-                                <td><code class="docs-inline-code">--cor-principal</code>, <code class="docs-inline-code">--cor-fundo-icone</code></td>
+                                <td><code class="docs-inline-code">--main</code></td>
                                 <td><code class="docs-inline-code">#003667</code></td>
                             </tr>
                             <tr>
                                 <td>Cor do Fundo do Painel</td>
-                                <td><code class="docs-inline-code">--cor-fundo-panel</code></td>
+                                <td><code class="docs-inline-code">--panel</code></td>
                                 <td><code class="docs-inline-code">#E6EDF3</code></td>
                             </tr>
                         </tbody>
@@ -740,7 +738,7 @@
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Arrastar</div>
                         <p class="docs-problem-desc">
-                            Clique e arraste o ícone para qualquer lugar da tela. O drag usa throttle com <code class="docs-inline-code">requestAnimationFrame</code> para performance. Se o usuário soltar sem mover mais de 5px, o painel abre normalmente — o clique e o drag coexistem sem conflito.
+                            Clique e arraste o ícone para qualquer lugar da tela, com mouse, toque ou caneta. Se soltar sem mover mais de 5px, o painel abre normalmente.
                         </p>
                     </div>
                     <div class="docs-problem-card">
@@ -775,7 +773,7 @@
                 <span class="docs-section-anchor" id="atalhos-teclado" aria-hidden="true"></span>
                 <h3 class="docs-h3">Atalhos de Teclado</h3>
                 <p class="docs-p">
-                    Todos os controles do widget têm atalho de teclado usando <code class="docs-inline-code">Alt +</code> como modificador. Os atalhos funcionam globalmente na página, independentemente do foco atual.
+                    O painel inteiro funciona só com o teclado: <code class="docs-inline-code">Tab</code> chega ao botão, <code class="docs-inline-code">Enter</code> abre e <code class="docs-inline-code">Esc</code> fecha. Os recursos mais usados também têm atalho com <code class="docs-inline-code">Alt +</code> como modificador. Os atalhos funcionam globalmente na página, independentemente do foco atual.
                 </p>
 
                 <div class="docs-table-wrapper" role="region" aria-label="Tabela completa de atalhos de teclado">
@@ -796,6 +794,7 @@
                             <tr><td><code class="docs-inline-code">Alt + J</code></td><td>Realçar Foco do Teclado</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + G</code></td><td>Guia de leitura</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + F</code></td><td>Linha de foco</td></tr>
+                            <tr><td><code class="docs-inline-code">Alt + L</code></td><td>Fonte legível</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + C</code></td><td>Alternar contraste alto/normal</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + I</code></td><td>Inverter cores</td></tr>
                             <tr><td><code class="docs-inline-code">Alt + D</code></td><td>Modo escuro</td></tr>
@@ -831,15 +830,15 @@
                     </div>
                     <div class="docs-code-body">
                         <pre id="code-localstorage"><span class="tok-punct">{</span>
-  fontSize<span class="tok-punct">:</span> <span class="tok-number">100</span><span class="tok-punct">,</span>
   fontSizeIncreased<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  textSpacing<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
+  textSpacing<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
   boldText<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
+  readableFont<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   underlineLinks<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   readingGuide<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
   rulerHeight<span class="tok-punct">:</span> <span class="tok-number">50</span><span class="tok-punct">,</span>
   focusLine<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
-  focusLineColor<span class="tok-punct">:</span> <span class="tok-string">'#AED5F2'</span><span class="tok-punct">,</span>
+  focusLineColor<span class="tok-punct">:</span> <span class="tok-string">'#aed5f2'</span><span class="tok-punct">,</span>
   colorBlindness<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
   contrast<span class="tok-punct">:</span> <span class="tok-string">'normal'</span><span class="tok-punct">,</span>
   invertColors<span class="tok-punct">:</span> <span class="tok-keyword">false</span><span class="tok-punct">,</span>
@@ -856,7 +855,7 @@
   voiceRate<span class="tok-punct">:</span> <span class="tok-number">1</span><span class="tok-punct">,</span>
   voiceGender<span class="tok-punct">:</span> <span class="tok-string">'female'</span><span class="tok-punct">,</span>
   widgetIconColor<span class="tok-punct">:</span> <span class="tok-string">'#003667'</span><span class="tok-punct">,</span>
-  widgetPanelColor<span class="tok-punct">:</span> <span class="tok-string">'#E6EDF3'</span><span class="tok-punct">,</span>
+  widgetPanelColor<span class="tok-punct">:</span> <span class="tok-string">'#e6edf3'</span><span class="tok-punct">,</span>
   widgetPositionPreset<span class="tok-punct">:</span> <span class="tok-string">'right-center'</span><span class="tok-punct">,</span>
   widgetPositionX<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span>
   widgetPositionY<span class="tok-punct">:</span> <span class="tok-keyword">null</span><span class="tok-punct">,</span>
@@ -875,37 +874,6 @@
                 </div>
 
                 <!-- CSS Variables -->
-                <span class="docs-section-anchor" id="css-variables" aria-hidden="true"></span>
-                <h3 class="docs-h3">CSS Variables</h3>
-                <p class="docs-p">
-                    As variáveis CSS internas do widget operam dentro do Shadow DOM. Elas controlam a aparência do painel e do ícone flutuante e podem ser alteradas programaticamente via JavaScript após a criação do elemento <code class="docs-inline-code">&lt;seeb-widget&gt;</code>.
-                </p>
-
-                <div class="docs-code-block" role="region" aria-label="CSS Variables do widget">
-                    <div class="docs-code-header">
-                        <span class="docs-code-lang">css</span>
-                        <span class="docs-code-filename">Variáveis internas do widget</span>
-                        <button class="docs-code-copy-btn" data-copy-target="code-css-vars" aria-label="Copiar CSS variables">
-                            <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                            Copiar
-                        </button>
-                    </div>
-                    <div class="docs-code-body">
-                        <pre id="code-css-vars"><span class="tok-tag">:root</span> <span class="tok-punct">{</span>
-  <span class="tok-attr">--cor-principal</span><span class="tok-punct">:</span> <span class="tok-value">#003667</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-destaque</span><span class="tok-punct">:</span> <span class="tok-value">#014C83</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-neutra-clara</span><span class="tok-punct">:</span> <span class="tok-value">#E6EDF3</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-neutra-escura</span><span class="tok-punct">:</span> <span class="tok-value">#1A4975</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-fundo-panel</span><span class="tok-punct">:</span> <span class="tok-value">var(--cor-neutra-clara)</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-fundo-icone</span><span class="tok-punct">:</span> <span class="tok-value">var(--cor-principal)</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-texto-claro</span><span class="tok-punct">:</span> <span class="tok-value">#FFFFFF</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-borda-padrao</span><span class="tok-punct">:</span> <span class="tok-value">#C3D2E0</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-borda-foco</span><span class="tok-punct">:</span> <span class="tok-value">#315A81</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--cor-fundo-hover</span><span class="tok-punct">:</span> <span class="tok-value">#D6E6F2</span><span class="tok-punct">;</span>
-  <span class="tok-attr">--fonte-principal</span><span class="tok-punct">:</span> <span class="tok-value">'Atkinson Hyperlegible', sans-serif</span><span class="tok-punct">;</span>
-<span class="tok-punct">}</span></pre>
-                    </div>
-                </div>
             </section>
 
 
@@ -985,7 +953,7 @@
                     <div class="docs-callout-body">
                         <div class="docs-callout-title">Por que funciona sem problemas</div>
                         <div class="docs-callout-text">
-                            Scripts com <code class="docs-inline-code">defer</code> e scripts <code class="docs-inline-code">type="module"</code> são diferidos pelo browser. O widget inicializa no <code class="docs-inline-code">DOMContentLoaded</code> — que em projetos Vite dispara antes do bundle do framework executar. Na prática, o wrapper é criado antes que o React ou Vue montem, então não há nós gerenciados pelo framework para o widget mover.
+                            Scripts com <code class="docs-inline-code">defer</code> são executados depois que o HTML foi lido. Como o widget só acrescenta um elemento no fim do <code class="docs-inline-code">&lt;body&gt;</code>, não importa se ele começa antes ou depois do React ou do Vue.
                         </div>
                     </div>
                 </div>
@@ -995,7 +963,7 @@
                 <span class="docs-section-anchor" id="nextjs-pages" aria-hidden="true"></span>
                 <h3 class="docs-h3">5.3 — Next.js (Pages Router)</h3>
                 <p class="docs-p">
-                    Com o Pages Router, o widget detecta automaticamente o elemento <code class="docs-inline-code">#__next</code> e o envolve no wrapper — sem mover outros nós do body. Na maioria dos casos, adicionar o script no <code class="docs-inline-code">_document.tsx</code> é suficiente.
+                    Adicione o script no <code class="docs-inline-code">_document.tsx</code>. Não é preciso nenhum outro ajuste.
                 </p>
 
                 <div class="docs-code-block" role="region" aria-label="Next.js Pages Router via _document.tsx">
@@ -1035,7 +1003,7 @@
                     <div class="docs-callout-body">
                         <div class="docs-callout-title">Por que funciona sem ajuste</div>
                         <div class="docs-callout-text">
-                            O widget detecta <code class="docs-inline-code">#__next</code> em <code class="docs-inline-code">wrapContent()</code> e envolve apenas esse elemento — sem mover os scripts e outros nós do body. O React mantém todas as referências DOM intactas. Se o <code class="docs-inline-code">DOMContentLoaded</code> já tiver disparado quando o script carregar, o widget ainda inicializa via o caminho de fallback imediato.
+                            O widget não toca nos nós dentro de <code class="docs-inline-code">#__next</code>. O React mantém todas as referências, inclusive ao trocar de rota.
                         </div>
                     </div>
                 </div>
@@ -1045,198 +1013,20 @@
                 <span class="docs-section-anchor" id="nextjs" aria-hidden="true"></span>
                 <h3 class="docs-h3">5.4 — Next.js (App Router)</h3>
                 <p class="docs-p">
-                    O App Router do Next.js tem um ciclo de vida que entra em conflito com a forma como o widget inicializa. São três problemas independentes — cada um com uma causa clara e uma solução pontual.
+                    Adicione o componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js no layout raiz. Ele carrega o widget depois da hydration e uma única vez, mesmo navegando entre rotas.
                 </p>
 
-                <span class="docs-section-anchor" id="nextjs-problemas" aria-hidden="true"></span>
-                <div class="docs-problem-list">
-
-                    <div class="docs-problem-card">
-                        <div class="docs-problem-title">
-                            <div class="docs-problem-number" aria-label="Problema 1">1</div>
-                            <code class="docs-inline-code">DOMContentLoaded</code> não dispara para o widget
-                        </div>
-                        <p class="docs-problem-desc">
-                            Com <code class="docs-inline-code">strategy="afterInteractive"</code> do componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js, o script só carrega <em>depois</em> da hydration do React. O evento <code class="docs-inline-code">DOMContentLoaded</code> já disparou quando o script chega — o listener do widget nunca executa e o <code class="docs-inline-code">&lt;seeb-widget&gt;</code> nunca é criado.
-                        </p>
-                        <div class="docs-code-block" role="region" aria-label="Código interno do widget">
-                            <div class="docs-code-header">
-                                <span class="docs-code-lang">js</span>
-                                <span class="docs-code-filename">widget.js (interno — não edite)</span>
-                                <button class="docs-code-copy-btn" data-copy-target="code-nextjs-interno-1" aria-label="Copiar código interno">
-                                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                                    Copiar
-                                </button>
-                            </div>
-                            <div class="docs-code-body">
-                                <pre id="code-nextjs-interno-1">document<span class="tok-punct">.</span><span class="tok-fn">addEventListener</span><span class="tok-punct">(</span><span class="tok-string">"DOMContentLoaded"</span><span class="tok-punct">, () => {</span>
-  <span class="tok-keyword">if</span> <span class="tok-punct">(!</span>document<span class="tok-punct">.</span><span class="tok-fn">querySelector</span><span class="tok-punct">(</span><span class="tok-string">"seeb-widget"</span><span class="tok-punct">))</span> <span class="tok-punct">{</span>
-    <span class="tok-keyword">const</span> widget <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">"seeb-widget"</span><span class="tok-punct">)</span>
-    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>widget<span class="tok-punct">)</span>
-  <span class="tok-punct">}</span>
-<span class="tok-punct">})</span></pre>
-                            </div>
-                        </div>
+                <div class="docs-code-block" role="region" aria-label="Layout Next.js com o widget">
+                    <div class="docs-code-header">
+                        <span class="docs-code-lang">tsx</span>
+                        <span class="docs-code-filename">src/app/layout.tsx</span>
+                        <button class="docs-code-copy-btn" data-copy-target="code-nextjs-layout" aria-label="Copiar código do layout">
+                            <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                            Copiar
+                        </button>
                     </div>
-
-                    <div class="docs-problem-card">
-                        <div class="docs-problem-title">
-                            <div class="docs-problem-number" aria-label="Problema 2">2</div>
-                            Widget não detecta a raiz do App Router e move nós gerenciados pelo React
-                        </div>
-                        <p class="docs-problem-desc">
-                            No App Router, o Next.js não cria um elemento <code class="docs-inline-code">#__next</code> — por isso a detecção automática de framework do widget não encontra a raiz. O widget cai no comportamento padrão: move todos os filhos do <code class="docs-inline-code">&lt;body&gt;</code> para dentro de um novo <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code>. Esses nós incluem o que o React criou e ainda referencia internamente. Quando o React tenta operar nesses nós (por exemplo, ao navegar entre rotas), não os encontra mais onde esperava:
-                        </p>
-                        <div class="docs-code-block" role="region" aria-label="Código wrapContent interno">
-                            <div class="docs-code-header">
-                                <span class="docs-code-lang">js</span>
-                                <span class="docs-code-filename">widget.js (interno — não edite)</span>
-                                <button class="docs-code-copy-btn" data-copy-target="code-nextjs-interno-2" aria-label="Copiar código interno wrapContent">
-                                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                                    Copiar
-                                </button>
-                            </div>
-                            <div class="docs-code-body">
-                                <pre id="code-nextjs-interno-2"><span class="tok-fn">wrapContent</span><span class="tok-punct">() {</span>
-  <span class="tok-keyword">if</span> <span class="tok-punct">(</span>document<span class="tok-punct">.</span><span class="tok-fn">getElementById</span><span class="tok-punct">(</span><span class="tok-string">"seeb-content-wrapper"</span><span class="tok-punct">))</span> <span class="tok-keyword">return</span>
-
-  <span class="tok-keyword">const</span> wrapper <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">"div"</span><span class="tok-punct">)</span>
-  wrapper<span class="tok-punct">.</span>id <span class="tok-punct">=</span> <span class="tok-string">"seeb-content-wrapper"</span>
-
-  <span class="tok-comment">// Detecta raiz de framework conhecida</span>
-  <span class="tok-keyword">const</span> frameworkRoot <span class="tok-punct">=</span>
-    document<span class="tok-punct">.</span><span class="tok-fn">getElementById</span><span class="tok-punct">(</span><span class="tok-string">"__next"</span><span class="tok-punct">)</span>  <span class="tok-comment">// Next.js Pages Router</span>
-    <span class="tok-punct">||</span> document<span class="tok-punct">.</span><span class="tok-fn">getElementById</span><span class="tok-punct">(</span><span class="tok-string">"__nuxt"</span><span class="tok-punct">)</span> <span class="tok-comment">// Nuxt.js</span>
-    <span class="tok-punct">||</span> document<span class="tok-punct">.</span><span class="tok-fn">getElementById</span><span class="tok-punct">(</span><span class="tok-string">"app"</span><span class="tok-punct">)</span>    <span class="tok-comment">// Vue / SPAs genéricos</span>
-    <span class="tok-punct">||</span> document<span class="tok-punct">.</span><span class="tok-fn">querySelector</span><span class="tok-punct">(</span><span class="tok-string">"[ng-version]"</span><span class="tok-punct">)</span>  <span class="tok-comment">// Angular</span>
-
-  <span class="tok-keyword">if</span> <span class="tok-punct">(</span>frameworkRoot<span class="tok-punct">) {</span>
-    <span class="tok-comment">// Envolve apenas o elemento raiz — sem mover outros nós do body</span>
-    frameworkRoot<span class="tok-punct">.</span>parentNode<span class="tok-punct">.</span><span class="tok-fn">insertBefore</span><span class="tok-punct">(</span>wrapper<span class="tok-punct">,</span> frameworkRoot<span class="tok-punct">)</span>
-    wrapper<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>frameworkRoot<span class="tok-punct">)</span>
-  <span class="tok-punct">} else {</span>
-    <span class="tok-comment">// Fallback: move todos os filhos do body (App Router cai aqui)</span>
-    <span class="tok-class">Array</span><span class="tok-punct">.</span><span class="tok-fn">from</span><span class="tok-punct">(</span>document<span class="tok-punct">.</span>body<span class="tok-punct">.</span>childNodes<span class="tok-punct">).</span><span class="tok-fn">forEach</span><span class="tok-punct">(</span>node <span class="tok-punct">=></span>
-      wrapper<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>node<span class="tok-punct">)</span>
-    <span class="tok-punct">)</span>
-    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>wrapper<span class="tok-punct">)</span>
-  <span class="tok-punct">}</span>
-<span class="tok-punct">}</span></pre>
-                            </div>
-                        </div>
-                        <div class="docs-error-block" role="alert" aria-label="Erro gerado">
-                            <pre>Failed to execute 'removeChild' on 'Node':
-The node to be removed is not a child of this node.</pre>
-                        </div>
-                    </div>
-
-                    <div class="docs-problem-card">
-                        <div class="docs-problem-title">
-                            <div class="docs-problem-number" aria-label="Problema 3">3</div>
-                            Hydration mismatch de atributos
-                        </div>
-                        <p class="docs-problem-desc">
-                            O componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js injeta atributos como <code class="docs-inline-code">data-nscript</code> no HTML do servidor. Com a prop <code class="docs-inline-code">onLoad</code> (executada apenas no cliente), esses atributos divergem entre server e client durante a hydration:
-                        </p>
-                        <div class="docs-error-block" role="alert" aria-label="Erro de hydration">
-                            <pre>A tree hydrated but some attributes of the server rendered HTML
-didn't match the client properties.</pre>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Solução Next.js -->
-                <span class="docs-section-anchor" id="nextjs-solucao" aria-hidden="true"></span>
-                <p class="docs-p"><strong>Solução</strong>: dois ajustes pontuais que resolvem os três problemas acima.</p>
-
-                <div class="docs-step">
-                    <div class="docs-step-header">
-                        <span class="docs-step-num" aria-label="Passo 1">1</span>
-                        <span class="docs-step-label">Criar um Client Component com <code class="docs-inline-code">useEffect</code></span>
-                    </div>
-                    <p class="docs-p">
-                        Em vez do componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js, crie um Client Component que retorna <code class="docs-inline-code">null</code> no servidor (zero HTML gerado) e injeta o script via <code class="docs-inline-code">useEffect</code> no cliente. O callback <code class="docs-inline-code">onload</code> do script cria o <code class="docs-inline-code">&lt;seeb-widget&gt;</code> manualmente — contornando o <code class="docs-inline-code">DOMContentLoaded</code> que não disparou.
-                    </p>
-                    <p class="docs-p"><strong>Resolve os problemas:</strong> <span class="docs-badge docs-badge-no" style="font-size:0.75rem;vertical-align:middle;" aria-label="Problema 1">1</span> e <span class="docs-badge docs-badge-no" style="font-size:0.75rem;vertical-align:middle;" aria-label="Problema 3">3</span></p>
-
-                    <div class="docs-code-block" role="region" aria-label="Componente AccessibilityWidget para Next.js">
-                        <div class="docs-code-header">
-                            <span class="docs-code-lang">tsx</span>
-                            <span class="docs-code-filename">src/components/accessibility-widget.tsx</span>
-                            <button class="docs-code-copy-btn" data-copy-target="code-nextjs-component" aria-label="Copiar código do componente">
-                                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                                Copiar
-                            </button>
-                        </div>
-                        <div class="docs-code-body">
-                            <pre id="code-nextjs-component"><span class="tok-string">'use client'</span>
-
-<span class="tok-keyword">import</span> <span class="tok-punct">{</span> useEffect <span class="tok-punct">}</span> <span class="tok-keyword">from</span> <span class="tok-string">'react'</span>
-
-<span class="tok-keyword">export function</span> <span class="tok-fn">AccessibilityWidget</span><span class="tok-punct">() {</span>
-  <span class="tok-fn">useEffect</span><span class="tok-punct">(() => {</span>
-    <span class="tok-keyword">if</span> <span class="tok-punct">(</span>document<span class="tok-punct">.</span><span class="tok-fn">querySelector</span><span class="tok-punct">(</span><span class="tok-string">'seeb-widget'</span><span class="tok-punct">))</span> <span class="tok-keyword">return</span>
-
-    <span class="tok-keyword">const</span> script <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'script'</span><span class="tok-punct">)</span>
-    script<span class="tok-punct">.</span>src <span class="tok-punct">=</span> <span class="tok-string">'https://seeb-widget.pages.dev/widget.js'</span>
-    script<span class="tok-punct">.</span>defer <span class="tok-punct">=</span> <span class="tok-keyword">true</span>
-    script<span class="tok-punct">.</span>onload <span class="tok-punct">= () => {</span>
-      <span class="tok-keyword">if</span> <span class="tok-punct">(!</span>document<span class="tok-punct">.</span><span class="tok-fn">querySelector</span><span class="tok-punct">(</span><span class="tok-string">'seeb-widget'</span><span class="tok-punct">)) {</span>
-        <span class="tok-keyword">const</span> widget <span class="tok-punct">=</span> document<span class="tok-punct">.</span><span class="tok-fn">createElement</span><span class="tok-punct">(</span><span class="tok-string">'seeb-widget'</span><span class="tok-punct">)</span>
-        document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>widget<span class="tok-punct">)</span>
-      <span class="tok-punct">}</span>
-    <span class="tok-punct">}</span>
-    document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><span class="tok-fn">appendChild</span><span class="tok-punct">(</span>script<span class="tok-punct">)</span>
-  <span class="tok-punct">}, [])</span>
-
-  <span class="tok-keyword">return</span> <span class="tok-keyword">null</span>
-<span class="tok-punct">}</span></pre>
-                        </div>
-                    </div>
-
-                    <div class="docs-callout docs-callout-success" role="note">
-                        <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">check_circle</span>
-                        <div class="docs-callout-body">
-                            <div class="docs-callout-title">Por que funciona</div>
-                            <div class="docs-callout-text">
-                                <ul>
-                                    <li><code class="docs-inline-code">return null</code> → servidor não renderiza nada, cliente também não → <strong>zero hydration mismatch</strong></li>
-                                    <li><code class="docs-inline-code">useEffect</code> só roda no cliente, após a montagem → <strong>sem conflito com SSR</strong></li>
-                                    <li><code class="docs-inline-code">script.onload</code> cria o widget manualmente, contornando o <code class="docs-inline-code">DOMContentLoaded</code> que não disparou</li>
-                                    <li>Guard <code class="docs-inline-code">querySelector('seeb-widget')</code> evita duplicação no React StrictMode</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="docs-step">
-                    <div class="docs-step-header">
-                        <span class="docs-step-num" aria-label="Passo 2">2</span>
-                        <span class="docs-step-label">Pre-criar o <code class="docs-inline-code">seeb-content-wrapper</code> no layout</span>
-                    </div>
-                    <p class="docs-p">
-                        Adicione o <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code> diretamente no layout do servidor. Quando o widget inicializar no cliente e chamar <code class="docs-inline-code">wrapContent()</code>, o div já existe — a condição <code class="docs-inline-code">if (!wrapper)</code> é <strong>false</strong> e nenhum nó é movido.
-                    </p>
-                    <p class="docs-p"><strong>Resolve o problema:</strong> <span class="docs-badge docs-badge-no" style="font-size:0.75rem;vertical-align:middle;" aria-label="Problema 2">2</span></p>
-
-                    <div class="docs-code-block" role="region" aria-label="Layout Next.js com wrapper e componente">
-                        <div class="docs-code-header">
-                            <span class="docs-code-lang">tsx</span>
-                            <span class="docs-code-filename">src/app/layout.tsx</span>
-                            <button class="docs-code-copy-btn" data-copy-target="code-nextjs-layout" aria-label="Copiar código do layout">
-                                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
-                                Copiar
-                            </button>
-                        </div>
-                        <div class="docs-code-body">
-                            <pre id="code-nextjs-layout"><span class="tok-keyword">import</span> type <span class="tok-punct">{</span> Metadata <span class="tok-punct">}</span> <span class="tok-keyword">from</span> <span class="tok-string">'next'</span>
-<span class="tok-keyword">import</span> <span class="tok-punct">{</span> AccessibilityWidget <span class="tok-punct">}</span> <span class="tok-keyword">from</span> <span class="tok-string">'@/components/accessibility-widget'</span>
-
-<span class="tok-keyword">export const</span> metadata<span class="tok-punct">:</span> <span class="tok-type">Metadata</span> <span class="tok-punct">= {</span>
-  title<span class="tok-punct">:</span> <span class="tok-string">'Minha Aplicação'</span><span class="tok-punct">,</span>
-<span class="tok-punct">}</span>
+                    <div class="docs-code-body">
+                        <pre id="code-nextjs-layout"><span class="tok-keyword">import</span> Script <span class="tok-keyword">from</span> <span class="tok-string">'next/script'</span>
 
 <span class="tok-keyword">export default function</span> <span class="tok-fn">RootLayout</span><span class="tok-punct">({</span>
   children<span class="tok-punct">,</span>
@@ -1244,61 +1034,23 @@ didn't match the client properties.</pre>
   <span class="tok-keyword">return</span> <span class="tok-punct">(</span>
     <span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span><span class="tok-punct">=</span><span class="tok-value">"pt-BR"</span><span class="tok-tag">&gt;</span>
       <span class="tok-tag">&lt;body&gt;</span>
-        <span class="tok-comment">{/* O wrapper deve existir ANTES do widget inicializar */}</span>
-        <span class="tok-tag">&lt;div</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-value">"seeb-content-wrapper"</span><span class="tok-tag">&gt;</span>
-          <span class="tok-punct">{</span>children<span class="tok-punct">}</span>
-        <span class="tok-tag">&lt;/div&gt;</span>
-        <span class="tok-tag">&lt;AccessibilityWidget</span> <span class="tok-tag">/&gt;</span>
+        <span class="tok-punct">{</span>children<span class="tok-punct">}</span>
+        <span class="tok-tag">&lt;Script</span> <span class="tok-attr">src</span><span class="tok-punct">=</span><span class="tok-value">"https://seeb-widget.pages.dev/widget.js"</span> <span class="tok-tag">/&gt;</span>
       <span class="tok-tag">&lt;/body&gt;</span>
     <span class="tok-tag">&lt;/html&gt;</span>
   <span class="tok-punct">)</span>
 <span class="tok-punct">}</span></pre>
-                        </div>
-                    </div>
-
-                    <div class="docs-callout docs-callout-success" role="note">
-                        <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">check_circle</span>
-                        <div class="docs-callout-body">
-                            <div class="docs-callout-title">Por que funciona</div>
-                            <div class="docs-callout-text">
-                                <ul>
-                                    <li>O <code class="docs-inline-code">seeb-content-wrapper</code> já existe no HTML quando o widget inicializa no cliente</li>
-                                    <li>O widget encontra o div, entra na condição <code class="docs-inline-code">if (!wrapper)</code> como <strong>false</strong> e não move nenhum nó</li>
-                                    <li>O React mantém todas as referências DOM intactas durante a navegação</li>
-                                </ul>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Tabela resumo Next.js -->
-                <div class="docs-table-wrapper docs-summary-table" role="region" aria-label="Resumo dos problemas e soluções Next.js">
-                    <table class="docs-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Problema</th>
-                                <th scope="col">Causa</th>
-                                <th scope="col">Solução</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Widget não aparece</td>
-                                <td><code class="docs-inline-code">DOMContentLoaded</code> já disparou quando o script carrega</td>
-                                <td>Criar <code class="docs-inline-code">&lt;seeb-widget&gt;</code> manualmente no <code class="docs-inline-code">onload</code></td>
-                            </tr>
-                            <tr>
-                                <td><code class="docs-inline-code">removeChild</code> — node is not a child</td>
-                                <td>App Router não gera <code class="docs-inline-code">#__next</code> — widget cai no fallback e move todos os nós do body</td>
-                                <td>Pre-criar <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code> no layout (o widget encontra o div e não move nada)</td>
-                            </tr>
-                            <tr>
-                                <td>Hydration mismatch de atributos</td>
-                                <td><code class="docs-inline-code">&lt;Script&gt;</code> do Next.js gera <code class="docs-inline-code">data-nscript</code> no servidor</td>
-                                <td><code class="docs-inline-code">useEffect</code> + <code class="docs-inline-code">createElement</code> em vez do componente <code class="docs-inline-code">Script</code></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="docs-callout docs-callout-info" role="note">
+                    <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">info</span>
+                    <div class="docs-callout-body">
+                        <div class="docs-callout-title">Usou o guia da versão 1?</div>
+                        <div class="docs-callout-text">
+                            O componente com <code class="docs-inline-code">useEffect</code> e a <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code> continuam funcionando, mas não são mais necessários.
+                        </div>
+                    </div>
                 </div>
 
 
@@ -1306,7 +1058,7 @@ didn't match the client properties.</pre>
                 <span class="docs-section-anchor" id="nuxtjs" aria-hidden="true"></span>
                 <h3 class="docs-h3">5.5 — Nuxt.js</h3>
                 <p class="docs-p">
-                    O widget detecta automaticamente o elemento <code class="docs-inline-code">#__nuxt</code> e o envolve no wrapper. Além disso, o guard interno de SSR impede qualquer execução no servidor Node.js — o script é completamente ignorado em contextos sem <code class="docs-inline-code">window</code> ou <code class="docs-inline-code">document</code>.
+                    O widget não executa nada no servidor: sem <code class="docs-inline-code">window</code> e <code class="docs-inline-code">document</code>, o script termina na hora.
                 </p>
                 <p class="docs-p">
                     Em Nuxt 3 com configuração padrão, adicione o script via <code class="docs-inline-code">nuxt.config.ts</code>:
@@ -1364,9 +1116,9 @@ didn't match the client properties.</pre>
                 <div class="docs-callout docs-callout-success" role="note">
                     <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">check_circle</span>
                     <div class="docs-callout-body">
-                        <div class="docs-callout-title">Dupla proteção SSR</div>
+                        <div class="docs-callout-title">Seguro com SSR</div>
                         <div class="docs-callout-text">
-                            Mesmo que o script seja incluído no <code class="docs-inline-code">&lt;head&gt;</code> e o Nuxt renderize no servidor, o widget tem um guard inicial que verifica <code class="docs-inline-code">typeof window === 'undefined'</code> e para imediatamente — zero execução no Node.js. No cliente, detecta <code class="docs-inline-code">#__nuxt</code> e envolve apenas esse elemento.
+                            Mesmo com o script no <code class="docs-inline-code">&lt;head&gt;</code> e o Nuxt renderizando no servidor, o widget só começa no navegador, sem tocar nos nós dentro de <code class="docs-inline-code">#__nuxt</code>.
                         </div>
                     </div>
                 </div>
@@ -1430,9 +1182,9 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                 <div class="docs-callout docs-callout-warning" role="note">
                     <span class="material-symbols-outlined docs-callout-icon" aria-hidden="true">warning</span>
                     <div class="docs-callout-body">
-                        <div class="docs-callout-title">Cuidado com <code class="docs-inline-code">Teleport to="body"</code></div>
+                        <div class="docs-callout-title"><code class="docs-inline-code">Teleport to="body"</code> funciona</div>
                         <div class="docs-callout-text">
-                            Se sua aplicação usa <code class="docs-inline-code">&lt;Teleport to="body"&gt;</code> para modais ou overlays, esses elementos são filhos imediatos do <code class="docs-inline-code">&lt;body&gt;</code> — e o widget pode movê-los para dentro do wrapper, causando conflitos. A solução é pré-criar o <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code> no <code class="docs-inline-code">index.html</code> e usar <code class="docs-inline-code">&lt;Teleport to="#seeb-content-wrapper"&gt;</code> como destino em vez do <code class="docs-inline-code">body</code> diretamente.
+                            Modais e overlays enviados para o <code class="docs-inline-code">&lt;body&gt;</code> ficam onde o Vue os colocou e recebem os mesmos recursos de acessibilidade.
                         </div>
                     </div>
                 </div>
@@ -1567,32 +1319,24 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Widget não aparece na tela</div>
                         <p class="docs-problem-desc">
-                            <strong>Causa:</strong> O evento <code class="docs-inline-code">DOMContentLoaded</code> já disparou quando o script foi carregado. Comum em Next.js App Router com <code class="docs-inline-code">strategy="afterInteractive"</code> e em situações de lazy loading tardio.<br><br>
-                            <strong>Solução:</strong> Crie o elemento <code class="docs-inline-code">&lt;seeb-widget&gt;</code> manualmente no callback <code class="docs-inline-code">onload</code> do script, como demonstrado no guia do Next.js. O padrão de criação manual funciona em qualquer framework.
+                            <strong>Causa:</strong> O arquivo não carregou: endereço errado, bloqueador de conteúdo ou CSP.<br><br>
+                            <strong>Solução:</strong> Abra o console e a aba Rede do navegador e confira se <code class="docs-inline-code">widget.js</code> foi baixado. O momento do carregamento não importa.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
-                        <div class="docs-problem-title"><code class="docs-inline-code">removeChild</code> — The node is not a child of this node</div>
+                        <div class="docs-problem-title">Erro de <code class="docs-inline-code">removeChild</code> ou menu fixo que rola com a página</div>
                         <p class="docs-problem-desc">
-                            <strong>Causa:</strong> O widget chamou <code class="docs-inline-code">wrapContent()</code> e moveu nós DOM que o framework (React, Angular) ainda referencia internamente. Quando o framework tentou operar nesses nós, não os encontrou mais no <code class="docs-inline-code">&lt;body&gt;</code>.<br><br>
-                            <strong>Solução:</strong> Pré-crie o <code class="docs-inline-code">&lt;div id="seeb-content-wrapper"&gt;</code> antes que o widget inicialize. Com o div existente, o widget não move nenhum nó.
-                        </p>
-                    </div>
-
-                    <div class="docs-problem-card">
-                        <div class="docs-problem-title">Hydration mismatch no Next.js</div>
-                        <p class="docs-problem-desc">
-                            <strong>Causa:</strong> O componente <code class="docs-inline-code">&lt;Script&gt;</code> do Next.js com <code class="docs-inline-code">onLoad</code> gera atributos distintos no HTML do servidor e no cliente, causando divergência na hydration do React.<br><br>
-                            <strong>Solução:</strong> Use o padrão <code class="docs-inline-code">useEffect</code> + <code class="docs-inline-code">createElement</code>. O componente retorna <code class="docs-inline-code">null</code> no servidor, eliminando qualquer possibilidade de mismatch de atributos.
+                            <strong>Causa:</strong> Cópia antiga do widget. A versão 1 movia os elementos da página.<br><br>
+                            <strong>Solução:</strong> Use <code class="docs-inline-code">https://seeb-widget.pages.dev/widget.js</code> ou atualize a cópia hospedada no seu servidor.
                         </p>
                     </div>
 
                     <div class="docs-problem-card">
                         <div class="docs-problem-title">Widget aparece duplicado</div>
                         <p class="docs-problem-desc">
-                            <strong>Causa:</strong> O script foi injetado ou o widget foi criado mais de uma vez. Acontece quando hooks de ciclo de vida executam múltiplas vezes (React StrictMode executa os efeitos duas vezes em desenvolvimento), ou quando o componente que inicia o widget é montado e desmontado durante a navegação.<br><br>
-                            <strong>Solução:</strong> O widget tem proteção interna via <code class="docs-inline-code">window._seebLoaded</code> que impede inicializações duplicadas mesmo se o script for carregado duas vezes. Nos exemplos com <code class="docs-inline-code">useEffect</code>, sempre verifique antes de criar: <code class="docs-inline-code">if (document.querySelector('seeb-widget')) return</code>.
+                            <strong>Causa:</strong> Duas cópias diferentes do widget na mesma página, por exemplo uma da versão 1 hospedada por você e a atual.<br><br>
+                            <strong>Solução:</strong> Deixe só uma. O mesmo script carregado duas vezes, ou o widget junto com a extensão SeeB, já aparece uma vez só.
                         </p>
                     </div>
 
@@ -1633,11 +1377,11 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>No Next.js App Router, pré-crie o <code class="docs-inline-code">#seeb-content-wrapper</code> no layout</strong>. O widget detecta automaticamente <code class="docs-inline-code">#__next</code> (Pages Router), <code class="docs-inline-code">#__nuxt</code> (Nuxt.js), <code class="docs-inline-code">#app</code> (Vue / SPAs) e <code class="docs-inline-code">[ng-version]</code> (Angular) — esses frameworks não precisam do pré-create manual. Apenas o App Router, que não gera <code class="docs-inline-code">#__next</code>, requer o wrapper no layout.</span>
+                        <span><strong>Prefira o endereço oficial a uma cópia</strong>. Correções e recursos novos chegam sem você mudar nada.</span>
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>Aplique sempre o guard de verificação antes de criar</strong>: <code class="docs-inline-code">if (document.querySelector('seeb-widget')) return</code>. Previne duplicações em hot reload, StrictMode e navegações em SPA.</span>
+                        <span><strong>Não crie o <code class="docs-inline-code">&lt;seeb-widget&gt;</code> por código</strong>. O script faz isso sozinho, no momento certo.</span>
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
@@ -1645,7 +1389,7 @@ document<span class="tok-punct">.</span>body<span class="tok-punct">.</span><spa
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
-                        <span><strong>Não manipule os filhos imediatos do <code class="docs-inline-code">&lt;body&gt;</code> manualmente</strong> ao mesmo tempo que o widget está ativo. Se o código da aplicação move, clona ou remove nós do body por fora do framework, pode conflitar com o wrapper do widget.</span>
+                        <span><strong>Não use o widget no lugar de um site acessível</strong>. Contraste, textos alternativos e navegação por teclado continuam sendo responsabilidade do projeto.</span>
                     </li>
                     <li>
                         <span class="material-symbols-outlined check-icon" aria-hidden="true">check_circle</span>
