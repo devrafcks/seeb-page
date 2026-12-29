@@ -252,10 +252,12 @@
 
         function passo(agora) {
             quadro = 0;
-            const dt = Math.min((agora - antes) / 1000, 0.05);
+            const real = Math.max(agora - antes, 0) / 1000;
+            const dt = Math.min(real, 0.05);
             antes = agora;
             tempo += dt;
-            entrada = Math.min(entrada + dt / 2.4, 1);
+            /* Em aparelho lento, a entrada segue o relógio e não os quadros. */
+            entrada = Math.min(entrada + Math.min(real, 0.6) / 2.4, 1);
             const k = 1 - Math.exp(-dt * 4);
             ponteiro[0] += (alvo[0] - ponteiro[0]) * k;
             ponteiro[1] += (alvo[1] - ponteiro[1]) * k;
