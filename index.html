@@ -1,607 +1,412 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>SeeB</title>
-        <meta name="description" content="SeeB é uma extensão de navegador para acessibilidade web, desenvolvida por alunos da ETEC Parque Belém para tornar a internet inclusiva para deficientes visuais.">
-        <meta name="author" content="Equipe SeeB - ETEC Parque Belém">
-        <meta name="keywords" content="acessibilidade web, extensão de navegador, inclusão digital, deficiência visual, projeto SeeB, ETEC Parque Belém">
-        <meta name="robots" content="index, follow">
-        
-        <link rel="shortcut icon" href="./src/assets/icons/favicon.ico" type="image/x-icon">
+<html lang="pt-BR" dark>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeeB</title>
+    <meta name="description" content="SeeB é uma extensão de navegador para acessibilidade web, desenvolvida por alunos da ETEC Parque Belém para tornar a internet inclusiva para deficientes visuais.">
+    <meta name="author" content="Equipe SeeB - ETEC Parque Belém">
+    <meta name="keywords" content="acessibilidade web, extensão de navegador, inclusão digital, deficiência visual, projeto SeeB, ETEC Parque Belém">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#07090d">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap" rel="stylesheet">
+    <!-- Antes da primeira pintura, para o tema claro não piscar escuro. -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (localStorage.getItem("theme") === "light") {
+                document.documentElement.removeAttribute("dark");
+                document.querySelector('meta[name="theme-color"]').content = "#e3e8ee";
+            }
+        } catch (e) {}
+    </script>
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <link rel="stylesheet" href="./src/css/global.css">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js" defer></script>
-    </head>
-    
+    <link rel="shortcut icon" href="./src/assets/icons/favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/lp.css">
+
+    <script src="./src/js/mascote-pontos.js" defer></script>
+    <script src="./src/js/lp-pontos.js" defer></script>
+    <script src="./src/js/lp.js" defer></script>
+    <script src="https://seeb-widget.pages.dev/widget.js" defer></script>
+</head>
 
 <body>
-    <div id="loader">
-        <img src="./src/assets/images/Logo.png" alt="Carregando..." class="loader-logo">
-    </div>
+    <svg class="simbolos" aria-hidden="true">
+        <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+        <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+        <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-fora" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.500v6A2.500 2.500 0 0 0 5.500 15"/></symbol>
+        <symbol id="i-certo" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+        <symbol id="i-tocar" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500Z"/></symbol>
+        <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+        <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    </svg>
 
-    <nav class="navbar" role="navigation" aria-label="Menu de navegação principal">
-        <div class="navbar-content">
-            <div class="navbar-brand">
-                <img class="navbar-logo" src="./src/assets/images/Logo.png" alt="Logo SeeB">
-                <button id="theme-toggle" aria-label="Alternar tema escuro/claro" class="theme-toggle">
-                    <span class="material-symbols-outlined" id="theme-icon" aria-hidden="true">light_mode</span>
-                </button>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <nav class="pilula" id="nav" aria-label="Menu principal">
+            <a class="marca" href="#conteudo" aria-label="SeeB, início">
+                <img src="./src/assets/lp/logo.webp" width="40" height="42" alt="">
+                <span>SeeB</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <span class="nav-marcador" aria-hidden="true"></span>
+                <a href="#features-section">Recursos</a>
+                <a href="#atalhos">Atalhos</a>
+                <a href="#widget-section">Widget</a>
+                <a href="#gallery-section">Galeria</a>
+                <a href="#contribute-section">Contribua</a>
+                <a href="#faq-section">FAQ</a>
+                <a href="docs.html">Docs</a>
             </div>
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
+            <button class="redondo" id="theme-toggle" type="button" aria-label="Usar tema claro">
+                <svg class="icone so-escuro" aria-hidden="true"><use href="#i-sol"/></svg>
+                <svg class="icone so-claro" aria-hidden="true"><use href="#i-lua"/></svg>
             </button>
-            <ul class="navbar-links" role="menubar">
-                <li role="none"><a href="#hero-section" class="nav-link" role="menuitem">Início</a></li>
-                <li role="none"><a href="#features-section" class="nav-link" role="menuitem">Recursos</a></li>
-                <li role="none"><a href="#widget-section" class="nav-link" role="menuitem">Widget</a></li>
-                <li role="none"><a href="#contribute-section" class="nav-link" role="menuitem">Contribua</a></li>
-                <li role="none"><a href="#gallery-section" class="nav-link" role="menuitem">Galeria</a></li>
-                <li role="none"><a href="#faq-section" class="nav-link" role="menuitem">FAQ</a></li>
-            </ul>
-            <div class="navbar-buttons">
-                <a href="docs.html" class="navbar-docs-btn" aria-label="Documentação para desenvolvedores">
-                    <span class="material-symbols-outlined" aria-hidden="true">description</span>
-                    Docs
-                </a>
-                <button class="navbar-button"><a href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="navbar-button-link" aria-label="Instalar SeeB agora (abre em nova aba)">Instalar Agora</a></button>
-            </div>
-        </div>
-    </nav>
+            <a class="botao botao-nav" href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Instalar<span class="so-largo"> Agora</span><span class="oculto"> (abre em nova aba)</span></a>
+            <button class="redondo nav-abrir" id="nav-abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg>
+                <svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg>
+            </button>
+        </nav>
+    </header>
 
-    <section id="hero-section" class="hero-section" role="main" aria-label="Seção principal: A web mais acessível começa aqui">
-        <div class="hero-content" role="region" aria-labelledby="hero-title">
-            
-            <h1 id="hero-title" class="hero-title">A web mais acessível começa aqui</h1>
-            <p class="hero-description">
-                Cada página que você acessa pode ficar mais confortável de ler. O SeeB oferece um painel de acessibilidade para você ajustar a experiência do seu jeito.
-            </p>
+    <main id="conteudo" tabindex="-1">
 
-            <a href="#features-section" class="hero-subtitle-tag-button">Descubra como funciona</a>
-        </div>
-        
-        <div class="hero-media">
-            <video 
-                src="./src/assets/videos/seeb-acessibilidade.mp4"
-                poster="./src/assets/videos/seeb-acessibilidade.webp"
-                class="media-video"
-                width="100%" 
-                height="100%"
-                controls
-                playsinline
-                preload="metadata"
-                aria-label="Vídeo de 30 segundos sobre acessibilidade na web, com música e sem narração: o SeeB aumenta a letra para baixa visão, troca a fonte para vista cansada, dá espaço ao texto para dislexia, guia a leitura para TDAH, tem filtros para daltonismo, modo escuro para quem é sensível à luz e leitura em voz alta"
-            ></video>
-        </div>        
-    </section>
-
-    <section id="features-section" class="features-section" aria-labelledby="features-title">
-        <div class="features-content" role="region" aria-label="Recursos disponíveis">
-            <div class="features-text">
-
-            <div class="feature-label">Acessibilidade sem complicação</div>
-
-            <h2 id="features-title" class="feature-title">Recursos que fazem diferença no seu dia a dia</h2>
-
-            <p class="feature-description">
-                O SeeB adapta qualquer página para uma leitura mais clara e confortável.
-                Ajuste fontes, ative a guia de leitura, escolha filtros de daltonismo, pause animações e destaque links. Tudo com um clique ou atalho de teclado, sem sair da página.
-            </p>
-
-        <div class="feature-actions links" role="group" aria-label="Ações principais">
-            <a target="_blank" href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" class="feature-action-button">
-                Começar a Usar
-            </a>
-
-            <a href="#widget-section" class="feature-action-button secondary">
-                Ver Recursos
-            </a>
-        </div>
-
-
-            <div class="feature-boxes" aria-hidden="true">
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">tune</span>
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">visibility</span>
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">contrast</span>
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">palette</span>
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">visibility_off</span>
-                <span class="feature-box material-symbols-outlined" aria-hidden="true">security</span>
-            </div>
-
-            </div>
-
-            <img loading="lazy" src="./src/assets/images/Sprites-hero.png" class="features-image" alt="Ilustração mostrando os principais recursos do SeeB: personalização, visibilidade e segurança">
-        </div>
-
-        <div class="stats-container">
-
-            <div class="stats-grid" role="region" aria-label="Estatísticas de acessibilidade web">
-                <div class="stat-card">
-                    <div class="stat-number">96.3%</div>
-                    <div class="stat-label">Sites com Erros</div>
-                    <p class="stat-description">De acordo com WebAIM, 96,3% dos sites analisados têm ao menos um erro</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-number">2.9%</div>
-                    <div class="stat-label">Sites Acessíveis no Brasil</div>
-                    <p class="stat-description">Apenas 2,9% dos sites brasileiros foram aprovados em todos os testes</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-number">0.74%</div>
-                    <div class="stat-label">Sites Totalmente Acessíveis</div>
-                    <p class="stat-description">Apenas 0,74% dos sites brasileiros são totalmente acessíveis per W3C</p>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-number">83.36%</div>
-                    <div class="stat-label">Sites Falham em Imagens</div>
-                    <p class="stat-description">83,36% dos sites não atendem requisitos de acessibilidade para imagens</p>
+        <section class="hero" id="hero-section" aria-labelledby="hero-titulo">
+            <canvas class="hero-cena" id="hero-cena" aria-hidden="true"></canvas>
+            <img class="hero-reserva" src="./src/assets/lp/mascote-acenando.webp" width="788" height="659" alt="">
+            <div class="hero-base">
+                <h1 id="hero-titulo">A web mais acessível começa aqui</h1>
+                <div class="hero-lado">
+                    <p>Cada página que você acessa pode ficar mais confortável de ler. O SeeB oferece um painel de acessibilidade para você ajustar a experiência do seu jeito.</p>
+                    <div class="acoes">
+                        <a class="botao" href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Instalar Agora<span class="oculto"> (abre em nova aba)</span></a>
+                        <a class="botao vazado" href="#features-section">Descubra como funciona</a>
+                    </div>
                 </div>
             </div>
-        </div>
+            <button class="redondo hero-pausa" id="hero-pausa" type="button" aria-label="Pausar animação" hidden>
+                <svg class="icone" aria-hidden="true"><use href="#i-pausa"/></svg>
+                <svg class="icone" aria-hidden="true"><use href="#i-tocar"/></svg>
+            </button>
         </section>
-    
-    <section id="widget-section" class="widget-section" aria-label="Seção sobre o widget SeeB">
-        <div class="widget-container">
-            <div class="widget-header">
-                <div class="widget-label">Solução Completa</div>
-                <h2 id="widget-title" class="widget-title">Widget SeeB: Acessibilidade para Seu Site</h2>
-                <p class="widget-description">
-                    Uma única linha de código integra acessibilidade completa em seu projeto.
-                </p>
-                <div class="widget-compat-row" aria-label="Frameworks compatíveis">
-                    <span class="widget-compat-chip"><span class="widget-compat-dot" aria-hidden="true"></span>React</span>
-                    <span class="widget-compat-chip"><span class="widget-compat-dot" aria-hidden="true"></span>Next.js</span>
-                    <span class="widget-compat-chip"><span class="widget-compat-dot" aria-hidden="true"></span>Vite</span>
-                    <span class="widget-compat-chip"><span class="widget-compat-dot" aria-hidden="true"></span>Vue</span>
-                    <span class="widget-compat-chip"><span class="widget-compat-dot" aria-hidden="true"></span>HTML Estático</span>
-                </div>
+
+        <section class="secao recursos" id="features-section" aria-labelledby="recursos-titulo">
+            <div class="abre">
+                <h2 id="recursos-titulo">Recursos que fazem diferença no seu dia a dia</h2>
+                <p>O SeeB adapta qualquer página para uma leitura mais clara e confortável. Ajuste fontes, ative a guia de leitura, escolha filtros de daltonismo, pause animações e destaque links.</p>
             </div>
 
-            <div class="widget-content" role="region" aria-label="Recursos do widget SeeB">
-                <div class="widget-card">
-                    <div class="widget-card-icon">
-                        <span class="material-symbols-outlined">install_desktop</span>
-                    </div>
-                    <h3 class="widget-card-title">Instalação Simples</h3>
-                    <p class="widget-card-description">
-                        Copie e cole uma linha de código. Nenhuma configuração necessária.
-                    </p>
+            <div class="demo" id="demo">
+                <div class="perfis" role="group" aria-label="Ver a página como">
+                    <button type="button" data-perfil="original" aria-pressed="true">Original</button>
+                    <button type="button" data-perfil="baixa-visao" aria-pressed="false">Baixa visão</button>
+                    <button type="button" data-perfil="dislexia" aria-pressed="false">Dislexia</button>
+                    <button type="button" data-perfil="tdah" aria-pressed="false">TDAH</button>
+                    <button type="button" data-perfil="daltonismo" aria-pressed="false">Daltonismo</button>
+                    <button type="button" data-perfil="luz" aria-pressed="false">Sensível à luz</button>
                 </div>
 
-                <div class="widget-card">
-                    <div class="widget-card-icon">
-                        <span class="material-symbols-outlined">accessibility</span>
+                <div class="janela">
+                    <div class="janela-barra" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                        <span><svg class="icone"><use href="#i-cadeado"/></svg>Horizonte</span>
                     </div>
-                    <h3 class="widget-card-title">Múltiplas Ferramentas</h3>
-                    <p class="widget-card-description">
-                        Daltonismo, contraste, guia de leitura, cursor ampliado, modo escuro, links destacados e muito mais em um painel intuitivo com atalhos de teclado.
-                    </p>
-                </div>
-
-                <div class="widget-card">
-                    <div class="widget-card-icon">
-                        <span class="material-symbols-outlined">security</span>
-                    </div>
-                    <h3 class="widget-card-title">Segurança Garantida</h3>
-                    <p class="widget-card-description">
-                        Nenhum dado é coletado. Todo o processamento acontece no navegador.
-                    </p>
-                </div>
-            </div>
-
-            <div class="widget-code-section">
-                <div class="widget-code-label">Cole este código na tag &lt;head&gt; ou &lt;body&gt; do seu HTML:</div>
-                <div class="widget-code-wrapper">
-                    <div class="widget-code" id="widget-code-block">
-                        &lt;script src="https://seeb-widget.pages.dev/widget.js" defer&gt;&lt;/script&gt;
-                    </div>
-                    <button class="widget-code-copy" id="widget-copy-btn" aria-label="Copiar código">
-                        <span class="copy-icon material-symbols-outlined">content_copy</span>
-                        <span class="copy-text">Copiar</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="widget-benefits" role="region" aria-label="Benefícios do widget SeeB">
-                <div class="widget-benefit">
-                    <div class="widget-benefit-icon">
-                        <span class="material-symbols-outlined">check_circle</span>
-                    </div>
-                    <div class="widget-benefit-text">
-                        <div class="widget-benefit-title">Inclusão Total</div>
-                        <div class="widget-benefit-description">Torna seu site acessível para pessoas com deficiência visual e outras necessidades.</div>
-                    </div>
-                </div>
-
-                <div class="widget-benefit">
-                    <div class="widget-benefit-icon">
-                        <span class="material-symbols-outlined">check_circle</span>
-                    </div>
-                    <div class="widget-benefit-text">
-                        <div class="widget-benefit-title">Sem Custo</div>
-                        <div class="widget-benefit-description">Completamente gratuito e open source. Use sem restrições.</div>
-                    </div>
-                </div>
-
-                <div class="widget-benefit">
-                    <div class="widget-benefit-icon">
-                        <span class="material-symbols-outlined">check_circle</span>
-                    </div>
-                    <div class="widget-benefit-text">
-                        <div class="widget-benefit-title">Leve e Rápido</div>
-                        <div class="widget-benefit-description">Otimizado para performance. Não sobrecarrega seu site.</div>
-                    </div>
-                </div>
-
-                <div class="widget-benefit">
-                    <div class="widget-benefit-icon">
-                        <span class="material-symbols-outlined">check_circle</span>
-                    </div>
-                    <div class="widget-benefit-text">
-                        <div class="widget-benefit-title">Manutenção Automática</div>
-                        <div class="widget-benefit-description">Novas funcionalidades são adicionadas automaticamente sem ação necessária.</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="widget-cta">
-                <p style="margin-bottom: clamp(1rem, 2vw, 1.5rem); color: var(--color-text-medium); font-size: clamp(0.95rem, 2vw, 1rem);">
-                    Comece a oferecer acessibilidade em seu projeto agora mesmo:
-                </p>
-
-                <a href="./docs.html" class="widget-docs-card" aria-label="Ver documentação completa para desenvolvedores">
-                    <div class="widget-docs-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined">integration_instructions</span>
-                    </div>
-                    <div class="widget-docs-card-content">
-                        <div class="widget-docs-card-title">
-                            Documentação do Widget
-                            <span class="widget-docs-card-badge">Para Desenvolvedores</span>
+                    <div class="janela-corpo">
+                        <div class="leitor" id="leitor">
+                            <div class="rolagem" tabindex="0" role="region" aria-label="Página de exemplo">
+                                <article class="artigo" id="artigo">
+                                    <p class="jornal">Horizonte</p>
+                                    <div class="materia">
+                                        <div class="materia-texto">
+                                            <h3>Por que o céu muda de cor no fim da tarde</h3>
+                                            <p class="linha-fina">Natureza · leitura de 4 minutos</p>
+                                            <p>A luz do sol parece branca, mas é feita de muitas cores juntas. Quando ela atravessa o ar, cada cor se espalha de um jeito.</p>
+                                            <p>Durante o dia, o azul se espalha mais e toma conta do céu. No fim da tarde, a luz faz um caminho mais longo até os nossos olhos.</p>
+                                            <p>Nesse caminho, o azul fica para trás. Sobram o amarelo, o laranja e o vermelho, <span class="elo">as cores do pôr do sol</span>.</p>
+                                            <p>Poeira e umidade também mudam o resultado. Por isso nenhum fim de tarde é igual ao outro. Veja <span class="elo">como fotografar o céu</span> com o celular.</p>
+                                            <p>Da próxima vez que o dia acabar, pare um minuto e olhe para cima.</p>
+                                        </div>
+                                        <figure>
+                                            <svg class="foto" viewBox="0 0 320 220" role="img" aria-label="Ilustração de um pôr do sol atrás de montanhas, com flores vermelhas no campo verde" preserveAspectRatio="xMidYMid slice">
+                                                <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f58b8"/><stop offset=".45" stop-color="#d9559b"/><stop offset=".78" stop-color="#ff8a4a"/><stop offset="1" stop-color="#ffc65c"/></linearGradient></defs>
+                                                <rect width="320" height="220" fill="url(#ceu)"/>
+                                                <circle class="astro" cx="212" cy="118" r="27" fill="#ffe08a"/>
+                                                <g class="nuvens" fill="#fff" opacity=".72"><path d="M34 50h62a10 10 0 0 0 0-20 18 18 0 0 0-33-5 14 14 0 0 0-24 7 9 9 0 0 0-5 18Z"/><path d="M196 74h46a8 8 0 0 0 0-16 14 14 0 0 0-26-3 10 10 0 0 0-17 6 7 7 0 0 0-3 13Z"/></g>
+                                                <path d="M0 160l58-52 44 38 66-74 62 76 36-32 54 44v60H0Z" fill="#8c2f5e"/>
+                                                <path d="M0 172q70-34 150-6t170-8v62H0Z" fill="#2f8052"/>
+                                                <path d="M0 200q90-22 180-8t140-4v32H0Z" fill="#1f5e3d"/>
+                                                <g fill="#e02b3c"><circle cx="46" cy="186" r="5"/><circle cx="74" cy="196" r="5"/><circle cx="236" cy="190" r="5"/><circle cx="268" cy="182" r="5"/><circle cx="154" cy="198" r="5"/></g>
+                                            </svg>
+                                            <figcaption>As cores mais quentes aparecem perto do horizonte.</figcaption>
+                                        </figure>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="regua" aria-hidden="true"></div>
                         </div>
-                        <div class="widget-docs-card-desc">
-                            Guia completo de integração com HTML, Vite, Vue, Angular e Next.js. Referência de todas as funcionalidades, atalhos de teclado, configurações de aparência e schema de persistência.
+
+                        <div class="painel" role="group" aria-label="Réplica do painel do SeeB">
+                            <div class="painel-topo"><span>SeeB</span></div>
+                            <div class="painel-pagina" id="painel" tabindex="0" role="region" aria-label="Recursos do painel">
+                                <h3>Daltonismo</h3>
+                                <div class="opcoes" role="group" aria-label="Daltonismo">
+                                    <button type="button" data-chave="cor" data-valor="">Normal</button>
+                                    <button type="button" data-chave="cor" data-valor="protanopia">Protanopia</button>
+                                    <button type="button" data-chave="cor" data-valor="deuteranopia">Deuteranopia</button>
+                                    <button type="button" data-chave="cor" data-valor="tritanopia">Tritanopia</button>
+                                    <button type="button" data-chave="cor" data-valor="mono">Monocromático</button>
+                                </div>
+                                <h3>Contraste</h3>
+                                <div class="opcoes" role="group" aria-label="Contraste">
+                                    <button type="button" data-chave="contraste" data-valor="">Normal</button>
+                                    <button type="button" data-chave="contraste" data-valor="alto">Alto</button>
+                                </div>
+                                <h3>Ampliação e leitura</h3>
+                                <div class="opcoes" role="group" aria-label="Texto">
+                                    <button type="button" data-chave="ampliar">Ampliar texto</button>
+                                    <button type="button" data-chave="negrito">Negrito</button>
+                                    <button type="button" data-chave="sublinhar">Sublinhar links</button>
+                                    <button type="button" data-chave="legivel">Fonte legível</button>
+                                    <button type="button" data-chave="guia">Guia de leitura</button>
+                                    <button type="button" data-chave="linha">Linha de foco</button>
+                                </div>
+                                <h4>Espaçamento</h4>
+                                <div class="opcoes tres" role="group" aria-label="Espaçamento">
+                                    <button type="button" data-chave="espaco" data-valor="">Normal</button>
+                                    <button type="button" data-chave="espaco" data-valor="medio">Médio</button>
+                                    <button type="button" data-chave="espaco" data-valor="largo">Largo</button>
+                                </div>
+                                <div class="opcoes uma"><button type="button" class="forte" id="demo-voz">Ler em voz alta</button></div>
+                                <h3>Visibilidade</h3>
+                                <div class="opcoes" role="group" aria-label="Visibilidade">
+                                    <button type="button" data-chave="inverter">Inverter cores</button>
+                                    <button type="button" data-chave="escuro">Modo escuro</button>
+                                    <button type="button" data-chave="imagens">Ocultar imagens</button>
+                                    <button type="button" data-chave="parar">Parar animações</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="widget-docs-card-arrow" aria-hidden="true">
-                        <span class="material-symbols-outlined">arrow_forward</span>
+                </div>
+                <p class="demo-nota" id="demo-nota" role="status">A página como o site fez. Escolha um perfil ou mexa no painel.</p>
+            </div>
+            <svg class="simbolos" aria-hidden="true"><defs id="filtros"></defs></svg>
+        </section>
+
+        <section class="secao numeros" id="numeros" aria-labelledby="numeros-titulo">
+            <h2 id="numeros-titulo">A web ainda deixa gente de fora</h2>
+            <div class="numeros-grade">
+                <div class="numeros-lista" role="group" aria-label="Escolha um dado para ver em mil pontos">
+                    <button type="button" data-acesos="29" data-legenda="29 em cada 1.000 sites brasileiros passaram em todos os testes" aria-pressed="true"><strong>2,9%</strong><span>Apenas 2,9% dos sites brasileiros foram aprovados em todos os testes</span></button>
+                    <button type="button" data-acesos="963" data-erro data-legenda="963 em cada 1.000 sites analisados têm ao menos um erro" aria-pressed="false"><strong>96,3%</strong><span>De acordo com WebAIM, 96,3% dos sites analisados têm ao menos um erro</span></button>
+                    <button type="button" data-acesos="834" data-erro data-legenda="Cerca de 834 em cada 1.000 sites falham em imagens" aria-pressed="false"><strong>83,36%</strong><span>83,36% dos sites não atendem requisitos de acessibilidade para imagens</span></button>
+                    <button type="button" data-acesos="7" data-legenda="Cerca de 7 em cada 1.000 sites brasileiros são totalmente acessíveis" aria-pressed="false"><strong>0,74%</strong><span>Apenas 0,74% dos sites brasileiros são totalmente acessíveis segundo o W3C</span></button>
+                </div>
+                <figure class="campo">
+                    <svg id="campo" aria-hidden="true"></svg>
+                    <figcaption id="campo-legenda" role="status">29 em cada 1.000 sites brasileiros passaram em todos os testes</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="secao atalhos" id="atalhos" aria-labelledby="atalhos-titulo">
+            <div class="atalhos-caixa">
+                <div class="atalhos-texto">
+                    <h2 id="atalhos-titulo">Tudo com um clique ou atalho de teclado</h2>
+                    <p>O SeeB já está rodando nesta página. Clique numa tecla azul, ou segure <kbd>Alt</kbd> e aperte a letra: o efeito acontece aqui mesmo.</p>
+                </div>
+                <div class="teclado" id="teclado" role="group" aria-label="Atalhos do SeeB"></div>
+                <div class="atalhos-pe">
+                    <p id="atalho-nota" role="status">Cada tecla azul liga ou desliga um recurso.</p>
+                    <button class="botao escuro" type="button" data-atalho="R">Redefinir tudo</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao widget" id="widget-section" aria-labelledby="widget-titulo">
+            <div class="widget-caixa">
+                <div class="widget-texto">
+                    <h2 id="widget-titulo">Widget SeeB: Acessibilidade para Seu Site</h2>
+                    <p>Uma única linha de código integra acessibilidade completa em seu projeto.</p>
+                    <ul class="frameworks" aria-label="Frameworks compatíveis"><li>React</li><li>Next.js</li><li>Vite</li><li>Vue</li><li>HTML Estático</li></ul>
+                </div>
+                <img class="widget-mascote" src="./src/assets/lp/mascote-notebook.webp" width="560" height="656" loading="lazy" alt="Mascote do SeeB, um cachorro branco de venda azul, usando um notebook">
+                <div class="codigo">
+                    <p id="codigo-rotulo">Cole este código na tag &lt;head&gt; ou &lt;body&gt; do seu HTML:</p>
+                    <div class="codigo-linha">
+                        <code id="codigo" tabindex="0" role="region" aria-labelledby="codigo-rotulo">&lt;script src="https://seeb-widget.pages.dev/widget.js" defer&gt;&lt;/script&gt;</code>
+                        <button class="botao" id="copiar" type="button"><svg class="icone" aria-hidden="true"><use href="#i-copiar"/></svg><span role="status">Copiar</span></button>
                     </div>
+                </div>
+            </div>
+
+            <div class="widget-detalhes">
+                <dl>
+                    <div><dt>Instalação Simples</dt><dd>Copie e cole uma linha de código. Nenhuma configuração necessária.</dd></div>
+                    <div><dt>Múltiplas Ferramentas</dt><dd>Daltonismo, contraste, guia de leitura, cursor ampliado, modo escuro, links destacados e muito mais em um painel intuitivo com atalhos de teclado.</dd></div>
+                    <div><dt>Segurança Garantida</dt><dd>Nenhum dado é coletado. Todo o processamento acontece no navegador.</dd></div>
+                    <div><dt>Sem Custo</dt><dd>Completamente gratuito e open source. Use sem restrições.</dd></div>
+                    <div><dt>Leve e Rápido</dt><dd>Otimizado para performance. Não sobrecarrega seu site.</dd></div>
+                    <div><dt>Manutenção Automática</dt><dd>Novas funcionalidades são adicionadas automaticamente sem ação necessária.</dd></div>
+                    <div><dt>Inclusão Total</dt><dd>Torna seu site acessível para pessoas com deficiência visual e outras necessidades.</dd></div>
+                </dl>
+                <a class="docs-cartao" href="./docs.html">
+                    <span class="docs-titulo">Documentação do Widget</span>
+                    <span>Guia completo de integração com HTML, Vite, Vue, Angular e Next.js. Referência de todas as funcionalidades, atalhos de teclado, configurações de aparência e schema de persistência.</span>
+                    <span class="docs-seta"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></span>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="testimonial-section" aria-labelledby="testimonial-title">
-    <div class="testimonial-content" role="region" aria-label="Depoimentos sobre o SeeB">
-        <div class="testimonial-text-container" id="text-spotlight-container">
-        <p id="testimonial-title" class="testimonial-text-base">
-            Feito para quem busca uma experiência online mais fluida, clara e agradável em qualquer momento do dia.
-        </p>
-        <p class="testimonial-text-reveal" id="reveal-text">
-            O SeeB nasce da ideia de que tecnologia deve se moldar às pessoas não o contrário. Cada detalhe foi pensado para simplificar, aproximar e tornar o digital um espaço mais humano.
-        </p>
-        </div>
+        <section class="secao manifesto" aria-label="Por que o SeeB existe">
+            <p class="manifesto-grande" id="manifesto">Feito para quem busca uma experiência online mais fluida, clara e agradável em qualquer momento do dia.</p>
+            <p>O SeeB nasce da ideia de que tecnologia deve se moldar às pessoas, não o contrário. Cada detalhe foi pensado para simplificar, aproximar e tornar o digital um espaço mais humano.</p>
+        </section>
+
+        <section class="galeria" id="gallery-section" aria-labelledby="galeria-titulo">
+            <div class="galeria-topo">
+                <h2 id="galeria-titulo">Exemplos visuais do SeeB em ação</h2>
+                <div class="galeria-botoes">
+                    <button class="redondo" type="button" data-passo="-1" aria-label="Voltar na galeria"><svg class="icone" aria-hidden="true"><use href="#i-volta"/></svg></button>
+                    <button class="redondo" type="button" data-passo="1" aria-label="Avançar na galeria"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
+                </div>
+            </div>
+            <ul class="faixa" id="faixa" tabindex="0" aria-labelledby="galeria-titulo">
+                <li>
+                    <video src="./src/assets/videos/seeb-acessibilidade.mp4" poster="./src/assets/videos/seeb-acessibilidade.webp" width="1600" height="900" controls playsinline preload="none" aria-label="Vídeo de 30 segundos sobre acessibilidade na web, com música e sem narração: o SeeB aumenta a letra para baixa visão, troca a fonte para vista cansada, dá espaço ao texto para dislexia, guia a leitura para TDAH, tem filtros para daltonismo, modo escuro para quem é sensível à luz e leitura em voz alta"></video>
+                    <p>O SeeB em 30 segundos</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-noticia-leitura.webp" width="1280" height="769" loading="lazy" alt="Notícia com texto ampliado e espaçado, guia de leitura sobre a página e um parágrafo com linha de foco lilás, ao lado do painel do SeeB">
+                    <p>Texto ampliado, guia e linha de foco</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-tritanopia.webp" width="1280" height="709" loading="lazy" alt="Foto de um gato sentado num muro de frente para o mar, com o filtro de tritanopia ligado: o gato fica avermelhado e o céu, verde-água">
+                    <p>Filtro para tritanopia</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-espacamento.webp" width="1166" height="787" loading="lazy" alt="Página do MatemaGika com letras espaçadas, parágrafo com linha de foco azul e a guia de leitura cruzando o texto">
+                    <p>Espaçamento do texto</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-pinterest-deuteranopia.webp" width="1280" height="584" loading="lazy" alt="Mural do Pinterest com o filtro de deuteranopia, texto ampliado e guia de leitura ligados no painel do SeeB">
+                    <p>Filtro para deuteranopia e guia de leitura</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-alto-contraste.webp" width="1280" height="507" loading="lazy" alt="Mural de ilustrações com alto contraste ligado no painel do SeeB, com cores bem mais fortes">
+                    <p>Alto contraste</p>
+                </li>
+                <li>
+                    <img src="./src/assets/lp/galeria-fotos-deuteranopia.webp" width="1280" height="560" loading="lazy" alt="Galeria de fotos de paisagens em amarelo e azul com o filtro de deuteranopia ligado no painel do SeeB">
+                    <p>Filtro para deuteranopia em fotos</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="secao navegadores" aria-labelledby="navegadores-titulo">
+            <div>
+                <h2 id="navegadores-titulo">Navegadores Compatíveis</h2>
+                <p>O SeeB funciona em qualquer navegador baseado em Chromium. Instale agora e aproveite acessibilidade em tempo real.</p>
+            </div>
+            <ul>
+                <li><img src="./src/assets/browsers/chrome.png" width="134" height="89" loading="lazy" alt="">Chrome</li>
+                <li><img src="./src/assets/browsers/vivaldi.png" width="61" height="60" loading="lazy" alt="">Vivaldi</li>
+                <li><img src="./src/assets/browsers/brave.png" width="96" height="106" loading="lazy" alt="">Brave</li>
+                <li><img src="./src/assets/browsers/edge.png" width="108" height="81" loading="lazy" alt="">Edge</li>
+                <li><img src="./src/assets/browsers/opera.png" width="100" height="100" loading="lazy" alt="">Opera GX</li>
+            </ul>
+        </section>
+
+        <section class="secao contribuir" id="contribute-section" aria-labelledby="contribuir-titulo">
+            <div class="abre">
+                <h2 id="contribuir-titulo">Quer Contribuir?</h2>
+                <p>SeeB é um projeto colaborativo. Toda contribuição, grande ou pequena, ajuda a tornar a web mais acessível.</p>
+            </div>
+            <ul class="caminhos">
+                <li><a href="https://github.com/devrafcks/seeb-extension/pulls" target="_blank" rel="noopener noreferrer">
+                    <strong>Desenvolver</strong>
+                    <span>Implemente novas funcionalidades, corrija bugs ou otimize o código. Crie um Pull Request e ajude a tornar a web mais acessível.</span>
+                    <em>Criar Pull Request<span class="oculto"> no GitHub (abre em nova aba)</span><svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg></em>
+                </a></li>
+                <li><a href="https://github.com/devrafcks/seeb-extension/issues" target="_blank" rel="noopener noreferrer">
+                    <strong>Relatar Problemas</strong>
+                    <span>Encontrou um bug ou tem uma sugestão? Abra uma issue descrevendo detalhadamente o problema encontrado.</span>
+                    <em>Abrir Issue<span class="oculto"> no GitHub (abre em nova aba)</span><svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg></em>
+                </a></li>
+                <li><a href="https://github.com/devrafcks/seeb-extension/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+                    <strong>Outras Contribuições</strong>
+                    <span>Leia nossas diretrizes de contribuição, compartilhe ideias, traduza ou ajude na documentação do projeto.</span>
+                    <em>Ver Diretrizes<span class="oculto"> no GitHub (abre em nova aba)</span><svg class="icone" aria-hidden="true"><use href="#i-fora"/></svg></em>
+                </a></li>
+            </ul>
+            <a class="botao neutro" href="https://github.com/devrafcks/seeb-extension" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Começar a Contribuir<span class="oculto"> no GitHub (abre em nova aba)</span></a>
+        </section>
+
+        <section class="secao faq" id="faq-section" aria-labelledby="faq-titulo">
+            <div class="faq-lado">
+                <h2 id="faq-titulo">FAQ</h2>
+                <p>Respostas diretas para as principais dúvidas sobre o SeeB</p>
+                <img src="./src/assets/lp/mascote-copo.webp" width="480" height="591" loading="lazy" alt="Mascote do SeeB tomando uma bebida de canudo">
+            </div>
+            <div class="faq-lista">
+                <details name="faq" open><summary>Como instalo a extensão Seeb no meu navegador?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Basta acessar a loja de extensões do seu navegador (como Chrome Web Store), procurar por Seeb e clicar em "Adicionar ao navegador". Siga as instruções na tela para concluir a instalação.</p></details>
+                <details name="faq"><summary>A extensão funciona em todos os sites?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Ela funciona na maioria, especialmente nos mais simples, onde a estrutura do código é mais padronizada. Em páginas complexas ou que usam tecnologias mais fechadas, alguns recursos podem não responder como esperado.</p></details>
+                <details name="faq"><summary>A extensão é gratuita?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Sim, a extensão é gratuita e também é open source. Você pode baixá-la e usá-la sem nenhum custo.</p></details>
+                <details name="faq"><summary>Quais tipos de acessibilidade a extensão oferece?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>A extensão oferece aumento de fonte, espaçamento de texto, negrito global, sublinhar links, fonte legível, leitura em voz alta, filtros para protanopia, deuteranopia e tritanopia, visão monocromática, alto contraste, inversão de cores, modo escuro, guia de leitura com régua horizontal, linha de foco colorida, cursor ampliado, links destacados, ocultar imagens e pausar animações. Todas as preferências são salvas automaticamente e restauradas na próxima visita.</p></details>
+                <details name="faq"><summary>Meus dados ficam seguros ao usar a extensão?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Sim. A extensão não coleta, armazena ou envia informações pessoais. As preferências ficam guardadas só no seu navegador e nenhum servidor é consultado, garantindo que seus dados permaneçam sob seu controle o tempo todo.</p></details>
+                <details name="faq"><summary>Como posso ativar e desativar os recursos de acessibilidade?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>Você pode ativar ou desativar os recursos diretamente pelo painel da extensão. Basta abrir o menu, escolher a função desejada e alternar o controle correspondente. As mudanças são aplicadas na hora e podem ser revertidas quando quiser.</p></details>
+                <details name="faq"><summary>Quais são os requisitos para a usabilidade da extensão?<svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></summary><p>A extensão funciona em qualquer navegador compatível com o Manifest V3 do Chrome, como Chrome, Edge e outros baseados em Chromium. Se o navegador suporta esse padrão, a extensão roda normalmente.</p></details>
+            </div>
+        </section>
+    </main>
+
+    <div class="fim">
+        <section class="chamada" aria-labelledby="chamada-titulo">
+            <canvas id="fim-cena" aria-hidden="true"></canvas>
+            <h2 id="chamada-titulo">Pronto para começar?</h2>
+            <p>Ative o painel do SeeB e personalize sua leitura em segundos.</p>
+            <a class="botao" href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Instalar Agora<span class="oculto"> (abre em nova aba)</span></a>
+            <img src="./src/assets/lp/mascote-acenando.webp" width="788" height="659" loading="lazy" alt="Mascote do SeeB acenando">
+        </section>
+
+        <footer class="rodape">
+            <div class="rodape-sobre">
+                <a class="marca" href="#conteudo" aria-label="SeeB, voltar ao início"><img src="./src/assets/lp/logo.webp" width="40" height="42" loading="lazy" alt=""><span>SeeB</span></a>
+                <h2>Sobre nós</h2>
+                <p>SeeB é uma extensão de navegador focada em acessibilidade, tornando a web mais inclusiva e fácil de usar para todos.</p>
+            </div>
+            <div>
+                <h2>Desenvolvedores</h2>
+                <ul>
+                    <li><a href="https://www.instagram.com/rafaxsz.log/" target="_blank" rel="noopener noreferrer" aria-label="Rafael Blanco no Instagram">Rafael Blanco</a></li>
+                    <li><a href="https://www.instagram.com/mahh_cq/" target="_blank" rel="noopener noreferrer" aria-label="Massiel Condori no Instagram">Massiel Condori</a></li>
+                    <li><a href="https://www.instagram.com/behzwo/" target="_blank" rel="noopener noreferrer" aria-label="Belinda Camila no Instagram">Belinda Camila</a></li>
+                    <li><a href="https://www.instagram.com/maria_eduarda_marquexx/" target="_blank" rel="noopener noreferrer" aria-label="Maria Eduarda no Instagram">Maria Eduarda</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Social</h2>
+                <ul>
+                    <li><a href="https://github.com/devrafcks/seeb-extension" target="_blank" rel="noopener noreferrer" aria-label="seeb-extension no GitHub"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>seeb-extension</a></li>
+                    <li><a href="https://www.instagram.com/seeb_openproject/" target="_blank" rel="noopener noreferrer" aria-label="seeb_openproject no Instagram"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>seeb_openproject</a></li>
+                </ul>
+            </div>
+            <p class="rodape-pe">© <span id="footer-year">2026</span> SeeB. Todos os direitos reservados.</p>
+        </footer>
     </div>
-    </section>
-
-    <section id="contribute-section" class="contribute-section" aria-label="Seção contribuir">
-        <div class="contribute-container">
-                <div class="contribute-header">
-                    <div class="contribute-label stats-label">Faça parte</div>
-                    <h2 id="contribute-title" class="contribute-title">Quer Contribuir?</h2>
-                    <p class="contribute-subtitle contribute-description ">
-                        SeeB é um projeto colaborativo. Toda contribuição, grande ou pequena, ajuda a tornar a web mais acessível.
-                    </p>
-                </div>
-                
-
-            <div class="contribute-content" role="region" aria-label="Maneiras de contribuir com o SeeB">
-                <div class="contribute-card">
-                    <div class="contribute-icon">
-                        <img src="./src/assets/images/undraw_dev-focus.svg" alt="Ilustração de programação" class="contribute-svg">
-                    </div>
-                    <h3 class="contribute-card-title">Desenvolver</h3>
-                    <p class="contribute-card-description">
-                        Implemente novas funcionalidades, corrija bugs ou otimize o código. Crie um Pull Request e ajude a tornar a web mais acessível.
-                    </p>
-                    <a href="https://github.com/devrafcks/seeb-extension/pulls" target="_blank" rel="noopener noreferrer" class="contribute-link" aria-label="Criar Pull Request no GitHub">
-                        Criar Pull Request
-                        <span class="material-symbols-outlined">arrow_outward</span>
-                    </a>
-                </div>
-
-                <div class="contribute-card">
-                    <div class="contribute-icon">
-                        <img src="./src/assets/images/undraw_code-review.svg" alt="Ilustração de correção de bugs" class="contribute-svg">
-                    </div>
-                    <h3 class="contribute-card-title">Relatar Problemas</h3>
-                    <p class="contribute-card-description">
-                        Encontrou um bug ou tem uma sugestão? Abra uma issue descrevendo detalhadamente o problema encontrado.
-                    </p>
-                    <a href="https://github.com/devrafcks/seeb-extension/issues" target="_blank" rel="noopener noreferrer" class="contribute-link" aria-label="Abrir issue no GitHub">
-                        Abrir Issue
-                        <span class="material-symbols-outlined">arrow_outward</span>
-                    </a>
-                </div>
-
-                <div class="contribute-card">
-                    <div class="contribute-icon">
-                        <img src="./src/assets/images/undraw_idea.svg" alt="Ilustração de código aberto" class="contribute-svg">
-                    </div>
-                    <h3 class="contribute-card-title">Outras Contribuições</h3>
-                    <p class="contribute-card-description">
-                        Leia nossas diretrizes de contribuição, compartilhe ideias, traduza ou ajude na documentação do projeto.
-                    </p>
-                    <a href="https://github.com/devrafcks/seeb-extension/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="contribute-link" aria-label="Ler diretrizes de contribuição">
-                        Ver Diretrizes
-                        <span class="material-symbols-outlined">arrow_outward</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="contribute-cta">
-                <a href="https://github.com/devrafcks/seeb-extension" target="_blank" rel="noopener noreferrer" class="contribute-button" aria-label="Visitar repositório do SeeB no GitHub (abre em nova aba)">
-                    <span class="material-symbols-outlined">code</span>
-                    Começar a Contribuir
-                </a>
-            </div>
-        </div>
-    </section>
-
-
-    <section id="gallery-section" class="gallery-section" aria-labelledby="gallery-title">
-            <div class="gallery-header">
-                <h2 id="gallery-title" class="gallery-title">Exemplos visuais do SeeB em ação</h2>
-            </div>
-            
-            <div class="gallery-grid" role="region" aria-label="Galeria de imagens e vídeos">
-                <div class="gallery-item gallery-item-1">
-                    <img 
-                    src="./src/assets/images/galeria/image6.png" 
-                    class="gallery-media"
-                    alt="Imagem demonstrando o painel de controle do SeeB"
-                ></img>
-                </div>
-
-                <div class="gallery-item gallery-item-2">
-                    <img 
-                        src="./src/assets/images/galeria/image3.png" 
-                        alt="demonstração alto contraste aplicado pelo SeeB"
-                        class="gallery-media"
-                    >
-                </div>
-            
-                <div class="gallery-item gallery-item-3">
-                    <img 
-                        src="./src/assets/images/galeria/image2.png"
-                        alt="Exemplo de aumento de fonte aplicado pelo SeeB"
-                        class="gallery-media"
-                    >
-                </div>
-            
-                <div class="gallery-item gallery-item-4">
-                    <img 
-                        src="./src/assets/images/galeria/image1.png" 
-                        alt="Exemplo de filtros de daltonismo aplicado pelo SeeB"
-                        class="gallery-media"
-                    >
-                </div>
-            
-                <div class="gallery-item gallery-item-5">
-                    <img 
-                        src="./src/assets/images/galeria/image4.png" 
-                        alt="Demonstração daltonismo vermelho-verde aplicado pelo SeeB"
-                        class="gallery-media"
-                    >
-                </div>
-
-                <div class="gallery-item gallery-item-6">
-                    <img 
-                    src="./src/assets/images/galeria/image5.png" 
-                    class="gallery-media"
-                    alt="Demonstração de ajuste de espaçamento e largura do texto"
-                ></img>
-                </div>
-            
-            </div>
-            
-    </section>
-
-        <section class="browsers-section" aria-labelledby="browsers-title">
-        <div class="browsers-container">
-            <div class="browsers-header">
-                <h2 id="browsers-title" class="title-browser">Navegadores Compatíveis</h2>
-                <p class="browsers-description">
-                    O SeeB funciona em qualquer navegador baseado em Chromium. Instale agora e aproveite acessibilidade em tempo real.
-                </p>
-            </div>
-            <div class="browser-icons" id="browser-icons" role="region" aria-label="Lista de navegadores compatíveis">
-                <div class="browser-icon chrome" role="img" aria-label="Chrome disponível">
-                    <img loading="lazy" src="./src/assets/browsers/chrome.png" alt="Ícone do navegador Chrome">
-                    <span class="browser-label">Chrome</span>
-                </div>
-                <div class="browser-icon safari" role="img" aria-label="Vivaldi disponível">
-                    <img loading="lazy" src="./src/assets/browsers/vivaldi.png" alt="Ícone do navegador Vivaldi">
-                    <span class="browser-label">Vivaldi</span>
-                </div>
-                <div class="browser-icon brave" role="img" aria-label="Brave disponível">
-                    <img loading="lazy" src="./src/assets/browsers/brave.png" alt="Ícone do navegador Brave">
-                    <span class="browser-label">Brave</span>
-                </div>
-                <div class="browser-icon edge" role="img" aria-label="Edge disponível">
-                    <img loading="lazy" src="./src/assets/browsers/edge.png" alt="Ícone do navegador Edge">
-                    <span class="browser-label">Edge</span>
-                </div>
-                <div class="browser-icon opera" role="img" aria-label="Opera GX disponível">
-                    <img loading="lazy" src="./src/assets/browsers/opera.png" alt="Ícone do navegador Opera GX">
-                    <span class="browser-label">Opera GX</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <section id="faq-section" class="faq-section" aria-label="Seção de Perguntas Frequentes (FAQ)">
-        <div class="faq-container">
-            <div class="faq-header">
-                <h2 class="faq-title">FAQ</h2>
-                <div class="faq-intro">
-                    Respostas diretas para as principais dúvidas sobre o SeeB
-                </div>
-            </div>
-            <div class="faq-list" role="region" aria-label="Lista de perguntas e respostas">
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
-                        <span>Como instalo a extensão Seeb no meu navegador?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
-                        Basta acessar a loja de extensões do seu navegador (como Chrome Web Store), procurar por Seeb e clicar em "Adicionar ao navegador". Siga as instruções na tela para concluir a instalação.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
-                        <span>A extensão funciona em todos os sites?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
-                        Ela funciona na maioria, especialmente nos mais simples, onde a estrutura do código é mais padronizada. Em páginas complexas ou que usam tecnologias mais fechadas, alguns recursos podem não responder como esperado.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
-                        <span>A extensão é gratuita?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
-                        Sim, a extensão é gratuita e também é open source. Você pode baixá-la e usá-la sem nenhum custo.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
-                        <span>Quais tipos de acessibilidade a extensão oferece?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
-                        A extensão oferece aumento de fonte, espaçamento de texto, negrito global, sublinhar links, fonte legível, leitura em voz alta, filtros para protanopia, deuteranopia e tritanopia, visão monocromática, alto contraste, inversão de cores, modo escuro, guia de leitura com régua horizontal, linha de foco colorida, cursor ampliado, links destacados, ocultar imagens e pausar animações. Todas as preferências são salvas automaticamente e restauradas na próxima visita.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
-                        <span>Meus dados ficam seguros ao usar a extensão?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
-                        Sim. A extensão não coleta, armazena ou envia informações pessoais. As preferências ficam guardadas só no seu navegador e nenhum servidor é consultado, garantindo que seus dados permaneçam sob seu controle o tempo todo.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
-                        <span>Como posso ativar e desativar os recursos de acessibilidade?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
-                        Você pode ativar ou desativar os recursos diretamente pelo painel da extensão. Basta abrir o menu, escolher a função desejada e alternar o controle correspondente. As mudanças são aplicadas na hora e podem ser revertidas quando quiser.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
-                        <span>Quais são os requisitos para a usabilidade da extensão?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7">
-                        A extensão funciona em qualquer navegador compatível com o Manifest V3 do Chrome, como Chrome, Edge e outros baseados em Chromium. Se o navegador suporta esse padrão, a extensão roda normalmente.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="footer-cta-section" aria-labelledby="footer-cta-title">
-        <div class="footer-cta-content" role="region" aria-label="Chamada para ação final">
-            <div class="footer-cta-box">
-                <div class="footer-cta-text">
-                    <h3 id="footer-cta-title" class="footer-cta-title">Pronto para começar?</h3>
-                            <p class="text-muted">
-                                Ative o painel do SeeB e personalize sua leitura em segundos. 
-                            </p>
-                    <button class="footer-cta-button" aria-label="Instalar SeeB agora"><a style="text-decoration: none; color: inherit;" href="https://chromewebstore.google.com/detail/faoblfaonpejepiealfiogalnkoakdni?utm_source=item-share-cb" target="_blank">Instalar Agora </a></button>
-                </div>
-                <img class="footer-cta-image" loading="lazy" src="./src/assets/images/Sprites-footer.png" alt="Ilustração convite para instalar SeeB">
-            </div>
-        </div>
-    </section>
-    
-    <footer class="footer" role="contentinfo" aria-label="Rodapé do site">
-        <div class="footer-container" role="region" aria-label="Informações e links do rodapé">
-            <div class="footer-brand">
-                <img src="./src/assets/images/Logo.png" alt="Logo SeeB">
-                <h2>SeeB</h2>
-            </div>
-    
-            <div class="footer-links">
-                <div style="max-width: 250px;">
-                    <h3>Sobre nós</h3>
-                    <p style="color: #cccccc; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem;">
-                        SeeB é uma extensão de navegador focada em acessibilidade, tornando a web mais inclusiva e fácil de usar para todos.
-                    </p>
-                </div>
-                
-                <div>
-                    <h3>Desenvolvedores</h3>
-                    <ul>
-                        <li><a href="https://www.instagram.com/rafaxsz.log/" target="_blank" rel="noopener noreferrer" aria-label="Rafael Blanco no Instagram">Rafael Blanco</a></li>
-                        <li><a href="https://www.instagram.com/mahh_cq/" target="_blank" rel="noopener noreferrer" aria-label="Massiel Condori no Instagram">Massiel Condori</a></li>
-                        <li><a href="https://www.instagram.com/behzwo/" target="_blank" rel="noopener noreferrer" aria-label="Belinda Camila no Instagram">Belinda Camila</a></li>
-                        <li><a href="https://www.instagram.com/maria_eduarda_marquexx/" target="_blank" rel="noopener noreferrer" aria-label="Maria Eduarda no Instagram">Maria Eduarda</a></li>
-                    </ul>
-                </div>
-    
-                <div>
-                    <h3>Social</h3>
-                    <ul class="social-icons">
-                        <li>
-                            <a href="https://github.com/devrafcks/seeb-extension" target="_blank" rel="noopener noreferrer" aria-label="Visite nosso repositório no GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i> seeb-extension
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/seeb_openproject/" target="_blank" rel="noopener noreferrer" aria-label="Siga-nos no Instagram">
-                                <i class="fab fa-instagram" aria-hidden="true"></i> seeb_openproject
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-    
-            <div class="footer-bottom">
-                <p>© <span id="footer-year"></span> SeeB. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://seeb-widget.pages.dev/widget.js" defer>    
-    </script>
-    <script src="./src/js/animations.js" defer></script>
-    <script src="./src/js/script.js" defer></script>
 </body>
 </html>
